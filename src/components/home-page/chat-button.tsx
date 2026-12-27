@@ -68,7 +68,7 @@ export default function ChatButton() {
       const fallbackResponse: Message = {
         id: (Date.now() + 1).toString(),
         content:
-          "I'm here to help with digital product recommendations and comparisons. Could you tell me more about the kind of device or product you're looking for?",
+          "I'm here to help you shop for electronics like phones, TVs, computers, and cameras. What kind of product are you looking for?",
         sender: "ai",
         timestamp: new Date(),
       };
