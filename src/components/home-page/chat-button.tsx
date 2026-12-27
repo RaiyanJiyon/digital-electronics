@@ -4,26 +4,25 @@ import type React from "react";
 import { useState } from "react";
 import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import Link from "next/link";
+
+interface RecommendedProduct {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  availability: string;
+  inStock: boolean;
+  href: string;
+}
 
 interface Message {
   id: string;
   content: string;
   sender: "user" | "ai";
   timestamp: Date;
+  products?: RecommendedProduct[];
 }
-
-// Keywords that trigger the AI to respond
-const RELEVANT_KEYWORDS = [
-  "phone",
-  "laptop",
-  "tablet",
-  "smartwatch",
-  "camera",
-  "product",
-  "best",
-  "buy",
-  "recommend",
-];
 
 export default function ChatButton() {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,7 +32,7 @@ export default function ChatButton() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
-      content: "Hello! Welcome to our digital store. How can I help you today?",
+      content: "Hello! Welcome to our electronics store. How can I help you today?",
       sender: "ai",
       timestamp: new Date(Date.now() - 60000),
     },
@@ -41,11 +40,6 @@ export default function ChatButton() {
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
-  };
-
-  const isRelevantMessage = (msg: string): boolean => {
-    const lowerMsg = msg.toLowerCase();
-    return RELEVANT_KEYWORDS.some((keyword) => lowerMsg.includes(keyword));
   };
 
   const handleSendMessage = async (e: React.FormEvent) => {
@@ -63,19 +57,6 @@ export default function ChatButton() {
     setMessages((prev) => [...prev, newUserMessage]);
     setMessage("");
 
-    // Only respond if the message is relevant
-    if (!isRelevantMessage(message)) {
-      const fallbackResponse: Message = {
-        id: (Date.now() + 1).toString(),
-        content:
-          "I'm here to help you shop for electronics like phones, TVs, computers, and cameras. What kind of product are you looking for?",
-        sender: "ai",
-        timestamp: new Date(),
-      };
-      setMessages((prev) => [...prev, fallbackResponse]);
-      return;
-    }
-
     setIsLoading(true);
 
     try {
@@ -89,11 +70,16 @@ export default function ChatButton() {
       }
       const data = await response.json();
 
+      const recommendedProducts: RecommendedProduct[] = Array.isArray(data.products)
+        ? data.products
+        : [];
+
       const aiMessage: Message = {
         id: (Date.now() + 1).toString(),
         content: data.answer,
         sender: "ai",
         timestamp: new Date(),
+        products: recommendedProducts,
       };
 
       setMessages((prev) => [...prev, aiMessage]);
@@ -179,6 +165,27 @@ export default function ChatButton() {
                   <div className="prose">
                     <ReactMarkdown>{msg.content}</ReactMarkdown>
                   </div>
+                  {msg.products && msg.products.length > 0 && (
+                    <div className="mt-3 space-y-2">
+                      {msg.products.map((product) => (
+                        <Link
+                          key={product.id}
+                          href={product.href}
+                          className="block rounded-md border border-gray-200 bg-white p-3 text-gray-800 hover:border-red-400 hover:bg-red-50"
+                        >
+                          <span className="block text-sm font-semibold">
+                            {product.name}
+                          </span>
+                          <span className="mt-1 block text-xs text-gray-600">
+                            {product.category} · ${product.price.toFixed(2)}
+                          </span>
+                          <span className="mt-1 block text-xs text-gray-500">
+                            {product.inStock ? product.availability : "Out of stock"}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                   <div className="text-right mt-1">
                     <span className="text-xs opacity-75" suppressHydrationWarning>
                       {msg.timestamp.toLocaleTimeString([], {
