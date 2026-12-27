@@ -112,12 +112,11 @@
 
 | Category                | Technologies Used                                                             |
 | ----------------------- | ----------------------------------------------------------------------------- |
-| **Frontend**            | Next.js (15.2.2), React (18.0.0-rc.1), Tailwind CSS, ShadCn, Radix UI, Swiper |
-| **Backend**             | Node.js, Express.js                                                           |
+| **Frontend**            | Next.js 15, React 18, Tailwind CSS, shadcn/ui, Radix UI, Swiper                |
+| **Backend**             | Next.js App Router Route Handlers, Node.js                                    |
 | **Database**            | MongoDB, Mongoose                                                             |
-| **Authentication**      | NextAuth.js (4.24.11), JWT, OAuth 2.0                                         |
+| **Authentication**      | NextAuth.js 4, JWT, OAuth 2.0                                                 |
 | **Payment Integration** | Stripe                                                                        |
-| **Notifications**       | Nodemailer                                                                    |
 | **AI Integration**      | Gemini API                                                                    |
 | **Hosting/Deployment**  | Vercel (Frontend & Backend), MongoDB Atlas                                    |
 
@@ -127,7 +126,7 @@
 
 ### Prerequisites
 
-* **Node.js** (>= 18)
+* **Node.js** (>= 20.19.0)
 * **MongoDB Atlas** (or local MongoDB instance)
 
 ### Steps
@@ -180,8 +179,14 @@ NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_public_key
 STRIPE_SECRET_KEY=your_stripe_secret_key
 
 # Gemini AI
-NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_secret_key
+GEMINI_API_KEY=your_gemini_api_key
+
+# ImgBB image uploads
+IMGBB_API_KEY=your_imgbb_api_key
 ```
+
+Keep `GEMINI_API_KEY` and `IMGBB_API_KEY` server-side; do not prefix them with
+`NEXT_PUBLIC_`. Rotate any previously exposed ImgBB key before deploying.
 
 ---
 

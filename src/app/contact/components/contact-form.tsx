@@ -31,17 +31,8 @@ const ContactForm = () => {
     },
   })
 
-  async function onSubmit(values: FormValues) {
-    // Handle form submission here
-    console.log(values);
-    toast("Message has been send", {
-      position: "top-center",
-      style: {
-        background: "#FF5722", // Background color (e.g., orange)
-        color: "#FFFFFF", // Text color (e.g., white)
-        border: "1px solid #D32F2F", // Optional border
-      },
-    })
+  async function onSubmit() {
+    toast.error("Contact form submission is not configured yet.")
   }
 
   return (

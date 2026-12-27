@@ -51,10 +51,8 @@ const productSchema = z.object({
   address: z.string().min(5, "Address is required"),
 });
 
-type ProductFormValues = z.infer<typeof productSchema>;
-
-// imgBB API key
-const API_KEY = "4f7db5cb8e27c23cd113273a96ce039c";
+type ProductFormInput = z.input<typeof productSchema>;
+type ProductFormValues = z.output<typeof productSchema>;
 
 export default function AddProductPage() {
   const [images, setImages] = useState<string[]>([]);
@@ -63,7 +61,7 @@ export default function AddProductPage() {
   const [uploadProgress, setUploadProgress] = useState(0);
 
   // Initialize form with default values
-  const form = useForm<ProductFormValues>({
+  const form = useForm<ProductFormInput, unknown, ProductFormValues>({
     resolver: zodResolver(productSchema),
     defaultValues: {
       product_name: "",
@@ -88,20 +86,20 @@ export default function AddProductPage() {
   const uploadToImgBB = async (file: File): Promise<string> => {
     const formData = new FormData();
     formData.append("image", file);
-    formData.append("key", API_KEY);
 
     try {
-      const response = await fetch("https://api.imgbb.com/1/upload", {
+      const response = await fetch("/api/uploads/images", {
         method: "POST",
         body: formData,
       });
 
       if (!response.ok) {
-        throw new Error(`Upload failed with status: ${response.status}`);
+        const result = await response.json();
+        throw new Error(result.error || `Upload failed with status: ${response.status}`);
       }
 
       const data = await response.json();
-      return data.data.url;
+      return data.url;
     } catch (error) {
       console.error("Error uploading image:", error);
       throw error;
@@ -162,8 +160,23 @@ export default function AddProductPage() {
     try {
       // Create the complete product object
       const productData = {
-        ...data,
+        productName: data.product_name,
+        category: data.category,
+        price: data.price,
+        availability: data.availability,
+        rating: data.rating,
+        description: data.description,
+        quantity: data.quantity,
+        details: data.details,
+        color: data.color,
+        size: data.size,
+        manufacturer: data.manufacturer,
+        productTypes: data.product_types,
         images,
+        email: data.email,
+        phoneNumber: data.phone_number,
+        address: data.address,
+        status: "accept",
       };
 
       const response = await fetch(`/api/products`, {
@@ -175,15 +188,9 @@ export default function AddProductPage() {
       });
 
       if (!response.ok) {
-        console.error("Response is not okay");
-        toast.error("Response failure. Please try again.");
+        const result = await response.json();
+        throw new Error(result.message || "Failed to add product.");
       }
-
-      // Here you would typically send this data to your API
-      console.log("Product data to submit:", productData);
-
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1500));
 
       toast.success("Product added successfully!");
 
@@ -304,6 +311,7 @@ export default function AddProductPage() {
                               min="0"
                               step="0.01"
                               {...field}
+                              value={field.value === undefined ? "" : String(field.value)}
                             />
                           </FormControl>
                           <FormMessage />
@@ -346,7 +354,12 @@ export default function AddProductPage() {
                         <FormItem>
                           <FormLabel>Quantity*</FormLabel>
                           <FormControl>
-                            <Input type="number" min="0" {...field} />
+                            <Input
+                              type="number"
+                              min="0"
+                              {...field}
+                              value={field.value === undefined ? "" : String(field.value)}
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -366,6 +379,7 @@ export default function AddProductPage() {
                               max="5"
                               step="0.1"
                               {...field}
+                              value={field.value === undefined ? "" : String(field.value)}
                             />
                           </FormControl>
                           <FormMessage />

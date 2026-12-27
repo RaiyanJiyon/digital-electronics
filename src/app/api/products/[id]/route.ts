@@ -1,6 +1,10 @@
 import { connectToDB } from "@/lib/connectDB";
+import { requireApiAdmin } from "@/lib/api-auth";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/app/api/auth/options";
 import { Product } from "@/models/product.model";
 import { NextRequest, NextResponse } from "next/server";
+import { Types } from "mongoose";
 
 export async function GET(
   request: NextRequest,
@@ -14,15 +18,19 @@ export async function GET(
     const { id } = await params;
 
     // Validate the `id`
-    if (!id) {
+    if (!Types.ObjectId.isValid(id)) {
       return NextResponse.json(
-        { error: "Product ID is required" },
+        { error: "Invalid product ID" },
         { status: 400 }
       );
     }
 
     // Fetch the product by ID
-    const product = await Product.findById(id);
+    const session = await getServerSession(authOptions);
+    const product = await Product.findOne({
+      _id: id,
+      ...(session?.user?.role === "admin" ? {} : { status: "accept" }),
+    });
 
     // If no product is found, return a 404 response
     if (!product) {
@@ -47,6 +55,9 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireApiAdmin();
+  if (auth.response) return auth.response;
+
   try {
     // Connect to the database
     await connectToDB();
@@ -55,9 +66,9 @@ export async function DELETE(
     const { id } = await params;
 
     // Validate the `id`
-    if (!id) {
+    if (!Types.ObjectId.isValid(id)) {
       return NextResponse.json(
-        { success: false, message: "Product ID is required" },
+        { success: false, message: "Invalid product ID" },
         { status: 400 }
       );
     }

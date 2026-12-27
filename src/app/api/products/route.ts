@@ -1,9 +1,16 @@
+import { getProductPageData } from "@/lib/product-catalog";
 import { Product as ProductType } from "@/app/types/types";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/app/api/auth/options";
+import { requireApiAdmin } from "@/lib/api-auth";
 import { connectToDB } from "@/lib/connectDB";
 import { Product } from "@/models/product.model";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
+  const auth = await requireApiAdmin();
+  if (auth.response) return auth.response;
+
   // Connect to the database with explicit error handling
   try {
     await connectToDB();
@@ -51,140 +58,34 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// Define a type for the query filters
-interface ProductQueryFilters {
-  price?: {
-    $gte?: number;
-    $lte?: number;
-  };
-  rating?: {
-    $gte?: number;
-  };
-  availability?: string;
-  manufacturer?: string;
-  category?: string;
-  $or?: Array<{
-    productName?: { $regex: string; $options: string };
-    description?: { $regex: string; $options: string };
-    category?: { $regex: string; $options: string };
-  }>;
-}
-
 export async function GET(request: Request) {
   try {
-    // Get URL parameters
-    const { searchParams } = new URL(request.url)
-    const page = Number.parseInt(searchParams.get("page") || "1")
-    const limit = Number.parseInt(searchParams.get("limit") || "12")
-    const minPrice = searchParams.get("minPrice")
-    const maxPrice = searchParams.get("maxPrice")
-    const rating = searchParams.get("rating")
-    const availability = searchParams.get("availability")
-    const manufacturer = searchParams.get("manufacturer")
-    const category = searchParams.get("category")
-    const search = searchParams.get("search")
-    const sortBy = searchParams.get("sortBy") || "newest"
+    const { searchParams } = new URL(request.url);
+    const session = await getServerSession(authOptions);
+    const result = await getProductPageData(
+      searchParams,
+      session?.user?.role === "admin"
+    );
 
-    // Calculate skip value for pagination
-    const skip = (page - 1) * limit
-
-    // Build query object
-    const query: ProductQueryFilters = {}
-
-    // Add filters to query if they exist
-    if (minPrice && maxPrice) {
-      query.price = { $gte: Number.parseInt(minPrice), $lte: Number.parseInt(maxPrice) }
-    } else if (minPrice) {
-      query.price = { $gte: Number.parseInt(minPrice) }
-    } else if (maxPrice) {
-      query.price = { $lte: Number.parseInt(maxPrice) }
-    }
-
-    if (rating) {
-      query.rating = { $gte: Number.parseFloat(rating) }
-    }
-
-    if (availability) {
-      query.availability = availability
-    }
-
-    if (manufacturer) {
-      query.manufacturer = manufacturer
-    }
-
-    if (category && category !== "All Categories") {
-      // Support slug-like values (e.g., "tv-home-entertainment") and case-insensitive matches
-      const decoded = decodeURIComponent(category)
-      const normalized = decoded.replace(/-/g, " ").trim()
-      // Build a loose pattern that allows any non-alphanumeric characters between letters
-      const lettersOnly = normalized.replace(/[^a-zA-Z0-9]/g, "")
-      const charPattern = lettersOnly
-        .split("")
-        .map((ch) => ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-        .join("[^a-zA-Z0-9]*")
-      query.category = { $regex: charPattern, $options: "i" } as unknown as string
-    }
-
-    if (search) {
-      query.$or = [
-        { productName: { $regex: search, $options: "i" } },
-        { description: { $regex: search, $options: "i" } },
-        { category: { $regex: search, $options: "i" } }
-      ]
-    }
-
-    // Determine sort order
-    let sort = {}
-    switch (sortBy) {
-      case "price_low":
-        sort = { price: 1 }
-        break
-      case "price_high":
-        sort = { price: -1 }
-        break
-      case "rating":
-        sort = { rating: -1 }
-        break
-      case "newest":
-      default:
-        sort = { createdAt: -1 }
-        break
-    }
-
-    // Connect to the database
-    await connectToDB()
-
-    // Count total products matching the query
-    const total = await Product.countDocuments(query)
-
-    // Fetch products with pagination, filtering, and sorting
-    const products = await Product.find(query).sort(sort).skip(skip).limit(limit)
-
-    // Return a success response
     return NextResponse.json(
       {
         success: true,
-        data: products,
-        total,
-        page,
-        limit,
-        hasMore: skip + products.length < total,
+        data: result.products,
+        total: result.total,
+        page: result.page,
+        limit: result.limit,
+        hasMore: (result.page - 1) * result.limit + result.products.length < result.total,
       },
-      { status: 200 },
-    )
+      { status: 200 }
+    );
   } catch (err) {
-    // Handle errors
-    const error = err as Error
-    console.error("Error fetching products:", error)
-
-    // Return a failure response with a meaningful error message
+    console.error("Error fetching products:", err);
     return NextResponse.json(
       {
         success: false,
         message: "Failed to fetch products",
-        error: error instanceof Error ? error.message : "Unknown error",
       },
-      { status: 500 },
-    )
+      { status: 500 }
+    );
   }
 }

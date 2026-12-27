@@ -7,7 +7,10 @@ export async function GET() {
     await connectToDB();
 
     // Fetch products with exact rating of 5
-    const featureProducts = await Product.find({ rating: 4.5 });
+    const featureProducts = await Product.find({
+      rating: 4.5,
+      status: "accept",
+    });
 
     // Return a success response
     return NextResponse.json(

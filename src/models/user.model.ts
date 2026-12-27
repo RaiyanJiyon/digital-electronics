@@ -2,20 +2,21 @@ import mongoose, { Document, Schema } from "mongoose";
 
 // Define the Blog interface extending Mongoose Document
 export interface IUser extends Document {
-  firstName: string;
-  lastName: string;
+  firstName?: string;
+  lastName?: string;
   email: string;
-  password: string;
-  role: string;
+  password?: string;
+  role: "user" | "admin" | "expert";
+  provider?: string;
 }
 
 // Create the schema
 const userSchema = new Schema<IUser>(
   {
-    firstName: { type: String, required: true },
-    lastName: { type: String, required: true },
-    email: { type: String, required: true },
-    password: { type: String, required: true },
+    firstName: { type: String, trim: true },
+    lastName: { type: String, trim: true },
+    email: { type: String, required: true, lowercase: true, trim: true },
+    password: { type: String, select: false },
     role: {
       type: String,
       require: true,
@@ -23,6 +24,7 @@ const userSchema = new Schema<IUser>(
       default: "user", // Set default role
       required: true,
     },
+    provider: { type: String },
   },
   {
     timestamps: true,

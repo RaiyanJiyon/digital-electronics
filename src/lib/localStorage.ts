@@ -148,7 +148,7 @@ export const isInLocalWishlist = (productId: string): boolean => {
 };
 
 // Migration functions for when user logs in
-export const migrateLocalCartToUser = async (userId: string): Promise<void> => {
+export const migrateLocalCartToUser = async (): Promise<void> => {
   const localCart = getLocalCart();
   if (localCart.length === 0) return;
 
@@ -162,10 +162,6 @@ export const migrateLocalCartToUser = async (userId: string): Promise<void> => {
         body: JSON.stringify({
           productId: item.productId,
           quantity: item.quantity,
-          productName: item.productName,
-          productImage: item.productImage,
-          productPrice: item.productPrice,
-          userId,
         }),
       });
     }
@@ -175,7 +171,7 @@ export const migrateLocalCartToUser = async (userId: string): Promise<void> => {
   }
 };
 
-export const migrateLocalWishlistToUser = async (userId: string): Promise<void> => {
+export const migrateLocalWishlistToUser = async (): Promise<void> => {
   const localWishlist = getLocalWishlist();
   if (localWishlist.length === 0) return;
 
@@ -188,9 +184,6 @@ export const migrateLocalWishlistToUser = async (userId: string): Promise<void> 
         },
         body: JSON.stringify({
           productId: item.productId,
-          productName: item.productName,
-          productImage: item.productImage,
-          userId,
         }),
       });
     }

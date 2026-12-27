@@ -201,6 +201,7 @@ export default function UsersPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [userToDelete, setUserToDelete] = useState<string | null>(null);
+  const userToDeleteName = users.find((user) => user.id === userToDelete)?.name;
 
   const itemsPerPage = 8;
   const totalPages = Math.ceil(users.length / itemsPerPage);
@@ -246,7 +247,6 @@ export default function UsersPage() {
   // Confirm delete user
   const confirmDeleteUser = () => {
     // In a real app, you would call an API to delete the user
-    console.log(`Deleting user with ID: ${userToDelete}`);
     setIsDeleteDialogOpen(false);
     setUserToDelete(null);
     // After successful deletion, you might want to refresh the user list
@@ -256,7 +256,6 @@ export default function UsersPage() {
   const handleBulkAction = (action: string) => {
     if (action === "delete" && selectedUsers.length > 0) {
       // In a real app, you would call an API to delete the selected users
-      console.log(`Deleting users with IDs: ${selectedUsers.join(", ")}`);
       // After successful deletion, you might want to refresh the user list
     }
   };
@@ -715,8 +714,8 @@ export default function UsersPage() {
             <DialogHeader>
               <DialogTitle>Delete User</DialogTitle>
               <DialogDescription>
-                Are you sure you want to delete this user? This action cannot be
-                undone.
+                Are you sure you want to delete {userToDeleteName ?? "this user"}?
+                This action cannot be undone.
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>

@@ -156,7 +156,6 @@ const products: Product[] = [
 
 export default function TrendingProducts() {
   const { data: session } = useSession();
-  const userId = session?.user.id;
   const quantity = 1;
   const router = useRouter();
 
@@ -187,15 +186,13 @@ export default function TrendingProducts() {
       return;
     }
 
-    console.log(productId);
-
     try {
       const response = await fetch("/api/wishlist", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ productId, productName, productImage, userId }),
+        body: JSON.stringify({ productId }),
       });
 
       if (!response.ok) {
@@ -205,7 +202,6 @@ export default function TrendingProducts() {
       // Show success message
       toast.success("Product added to wishlist");
 
-      console.log("Successfully added to wishlist!");
       // Notify listeners (e.g., header) that wishlist has changed
       if (typeof window !== "undefined") {
         window.dispatchEvent(new Event("wishlistUpdated"));
@@ -253,10 +249,6 @@ export default function TrendingProducts() {
         body: JSON.stringify({
           productId,
           quantity,
-          productName,
-          productImage,
-          productPrice: price,
-          userId: session.user.id,
         }),
       });
 
@@ -267,7 +259,6 @@ export default function TrendingProducts() {
       }
 
       toast.success(`${productName} added to cart`);
-      console.log("Cart item:", data);
       // Notify listeners (e.g., header) that cart has changed
       if (typeof window !== "undefined") {
         window.dispatchEvent(new Event("cartUpdated"));

@@ -37,7 +37,6 @@ export default function ForgotPasswordForm() {
 
     try {
       // Here you would typically call your password reset API
-      console.log("Reset password for:", data.email)
 
       // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 1000))

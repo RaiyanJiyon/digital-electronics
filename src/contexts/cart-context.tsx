@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
 import { useSession } from "next-auth/react";
 import { getLocalCartCount } from "@/lib/localStorage";
 
@@ -20,7 +26,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
   const [cartCount, setCartCount] = useState<number>(0);
   const { data: session, status } = useSession();
 
-  const refreshCartCount = async () => {
+  const refreshCartCount = useCallback(async () => {
     const userId = session?.user?.id;
     if (!userId) {
       // Guest: count from localStorage
@@ -36,10 +42,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
       } else if (cartRes.status === 404) {
         setCartCount(0);
       }
-    } catch {
-      // ignore network errors for badge UI
+    } catch (error) {
+      console.error("Failed to refresh cart count:", error);
     }
-  };
+  }, [session?.user?.id]);
 
   const incrementCartCount = () => {
     setCartCount(prev => prev + 1);
@@ -53,7 +59,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
   useEffect(() => {
     if (status === "loading") return;
     refreshCartCount();
-  }, [status, session?.user?.id]);
+  }, [status, refreshCartCount]);
 
   // Listen for cart updates across app (guest mode)
   useEffect(() => {
@@ -68,7 +74,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
         window.removeEventListener("focus", onCartUpdated as EventListener);
       }
     };
-  }, [status, session?.user?.id]);
+  }, [refreshCartCount]);
 
   return (
     <CartContext.Provider

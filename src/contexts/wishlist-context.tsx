@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
 import { useSession } from "next-auth/react";
 import { getLocalWishlistCount } from "@/lib/localStorage";
 
@@ -20,7 +26,7 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({
   const [wishlistCount, setWishlistCount] = useState<number>(0);
   const { data: session, status } = useSession();
 
-  const refreshWishlistCount = async () => {
+  const refreshWishlistCount = useCallback(async () => {
     const userId = session?.user?.id;
     if (!userId) {
       setWishlistCount(getLocalWishlistCount());
@@ -35,10 +41,10 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({
       } else if (wishRes.status === 404) {
         setWishlistCount(0);
       }
-    } catch {
-      // ignore network errors for badge UI
+    } catch (error) {
+      console.error("Failed to refresh wishlist count:", error);
     }
-  };
+  }, [session?.user?.id]);
 
   const incrementWishlistCount = () => {
     setWishlistCount(prev => prev + 1);
@@ -52,7 +58,7 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({
   useEffect(() => {
     if (status === "loading") return;
     refreshWishlistCount();
-  }, [status, session?.user?.id]);
+  }, [status, refreshWishlistCount]);
 
   useEffect(() => {
     const onWishlistUpdated = () => refreshWishlistCount();
@@ -66,7 +72,7 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({
         window.removeEventListener("focus", onWishlistUpdated as EventListener);
       }
     };
-  }, [status, session?.user?.id]);
+  }, [refreshWishlistCount]);
 
   return (
     <WishlistContext.Provider

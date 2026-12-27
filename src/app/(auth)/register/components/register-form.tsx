@@ -71,7 +71,6 @@ export default function RegisterForm() {
     setIsLoading(true);
 
     try {
-      console.log("Form data:", data);
       const response = await fetch("/api/register", {
         method: "POST",
         headers: {

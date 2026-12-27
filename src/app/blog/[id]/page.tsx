@@ -1,9 +1,11 @@
 // app/blog/[id]/page.tsx
 
+import type { Metadata } from "next";
 import { Blog } from "@/app/types/types";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getBlogById } from "@/lib/blog-data";
 
 // Mock list of related articles
 const blogPosts: Blog[] = [
@@ -54,36 +56,32 @@ const blogPosts: Blog[] = [
   },
 ];
 
-// Server-side async component
-const BlogDetailsPage = async ({
-  params,
-}: {
+interface BlogDetailsPageProps {
   params: Promise<{ id: string }>;
-}) => {
+}
+
+export async function generateMetadata({
+  params,
+}: BlogDetailsPageProps): Promise<Metadata> {
   const { id } = await params;
+  const blog = await getBlogById(id) ?? blogPosts.find((post) => post._id === id);
+  if (!blog) return { title: "Article not found | Digital Electronics" };
 
-  // Try internal API first
-  let blog: Blog | null = null;
-  try {
-    const base = process.env.NEXT_PUBLIC_BASE_URL ?? ""; // allow empty for relative
-    const res = await fetch(`${base}/api/blogs/${id}`, { cache: "no-store" });
-    if (res.ok) {
-      blog = await res.json();
-    }
-  } catch (e) {
-    console.error(e);
-    // ignore and fallback
-  }
+  return {
+    title: blog.title,
+    description: blog.excerpt.slice(0, 160),
+    openGraph: {
+      title: blog.title,
+      description: blog.excerpt.slice(0, 160),
+      images: [blog.coverImage],
+    },
+  };
+}
 
-  // Fallback to local mock when API is unavailable or returns 404
-  if (!blog) {
-    const fallback = blogPosts.find((b) => b._id === id) ?? null;
-    if (!fallback) {
-      // Proper 404 page
-      return notFound();
-    }
-    blog = fallback;
-  }
+export default async function BlogDetailsPage({ params }: BlogDetailsPageProps) {
+  const { id } = await params;
+  const blog = await getBlogById(id) ?? blogPosts.find((post) => post._id === id);
+  if (!blog) notFound();
 
   return (
     <div className="w-11/12 max-w-[1920px] mx-auto p-6">
@@ -186,6 +184,4 @@ const BlogDetailsPage = async ({
       </section>
     </div>
   );
-};
-
-export default BlogDetailsPage;
+}

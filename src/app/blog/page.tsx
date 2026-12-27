@@ -5,25 +5,15 @@ import BlogLayoutClient from "@/app/blog/components/blog-layout-client";
 import CategoriesList from "@/app/blog/components/categories-list";
 import ArchiveSection from "@/app/blog/components/archive-section";
 import RecentPosts from "@/app/blog/components/recent-posts";
-import { Blog } from "../types/types";
+import { getBlogList } from "@/lib/blog-data";
 
-// Fetch blogs data from the API
-const fetchBlogs = async (): Promise<Blog[]> => {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/blogs`, {
-    cache: "no-store", // Disable caching for fresh data
-  });
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch blogs data");
-  }
-
-  const { data }: { data: Blog[] } = await response.json();
-  return data;
+export const metadata: Metadata = {
+  title: "Technology Blog | Digital Electronics",
+  description: "Guides, product advice, and news about digital electronics.",
 };
 
 const BlogPage = async () => {
-  // Fetch blogs data during server render
-  const blogs = await fetchBlogs();
+  const blogs = await getBlogList();
 
   return (
     <div>
@@ -40,3 +30,4 @@ const BlogPage = async () => {
 };
 
 export default BlogPage;
+import type { Metadata } from "next";

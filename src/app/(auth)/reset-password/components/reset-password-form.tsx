@@ -52,7 +52,7 @@ export default function ResetPasswordForm() {
     },
   });
 
-  async function onSubmit(data: ResetPasswordValues) {
+  async function onSubmit() {
     setIsLoading(true);
 
     try {
@@ -66,8 +66,6 @@ export default function ResetPasswordForm() {
       });
 
       // Here you would typically call your password reset API with the token
-      console.log("Reset password with token:", token);
-      console.log("New password:", data.password);
 
       // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 1000));

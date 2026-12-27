@@ -1,6 +1,10 @@
 import { connectToDB } from "@/lib/connectDB";
+import { requireApiAdmin } from "@/lib/api-auth";
 import { Blog } from "@/models/blog.model";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/app/api/auth/options";
 import { NextRequest, NextResponse } from "next/server";
+import { Types } from "mongoose";
 
 export async function GET(
   request: NextRequest,
@@ -22,7 +26,11 @@ export async function GET(
     }
 
     // Fetch the blog by ID
-    const blog = await Blog.findById(id);
+    const session = await getServerSession(authOptions);
+    const blog = await Blog.findOne({
+      _id: id,
+      ...(session?.user?.role === "admin" ? {} : { status: { $ne: "draft" } }),
+    });
 
     // If no blog is found, return a 404 response
     if (!blog) {
@@ -47,6 +55,9 @@ export async function DELETE(
     request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
   ) {
+    const auth = await requireApiAdmin();
+    if (auth.response) return auth.response;
+
     try {
       // Connect to the database
       await connectToDB();
@@ -55,9 +66,9 @@ export async function DELETE(
       const { id } = await params;
   
       // Validate the `id`
-      if (!id) {
+      if (!Types.ObjectId.isValid(id)) {
         return NextResponse.json(
-          { success: false, message: "Blog ID is required" },
+          { success: false, message: "Invalid blog ID" },
           { status: 400 }
         );
       }

@@ -1,30 +1,19 @@
 
 import PageCover from "@/components/shared/page-cover";
-import { Product } from "../types/types";
 import ProductCard from "@/components/shared/product-card";
+import { getProductPageData } from "@/lib/product-catalog";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic"
-
-// Fetch Smartphones data from the API
-const fetchSmartphones = async (): Promise<Product[]> => {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/smartphones`,
-    {
-      cache: "no-store",
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch smartphones data");
-  }
-
-  const data: Product[] = await response.json();
-  return data;
+export const metadata: Metadata = {
+  title: "Smartphones",
+  description: "Browse smartphones available from Digital Electronics.",
 };
 
 export default async function SmartphonesPage() {
-  // Fetch smartphones data during server render
-  const smartphones = await fetchSmartphones();
+  const { products: smartphones } = await getProductPageData(
+    new URLSearchParams("category=smartphones&limit=60")
+  );
   return (
     <div>
       {/* Page Cover */}

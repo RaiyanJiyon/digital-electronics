@@ -59,10 +59,11 @@ const profileFormSchema = z.object({
   marketingEmails: z.boolean().default(true),
 });
 
-type ProfileFormValues = z.infer<typeof profileFormSchema>;
+type ProfileFormInput = z.input<typeof profileFormSchema>;
+type ProfileFormValues = z.output<typeof profileFormSchema>;
 
 // Mock user data
-const defaultValues: Partial<ProfileFormValues> = {
+const defaultValues: Partial<ProfileFormInput> = {
   firstName: "Shesher",
   lastName: "Ajan",
   email: "shesher@gmail.com",
@@ -82,17 +83,16 @@ export default function SimpleProfilePage() {
 
   //   const {data: session} = useSession();
 
-  const form = useForm<ProfileFormValues>({
+  const form = useForm<ProfileFormInput, unknown, ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues,
     mode: "onChange",
   });
 
-  function onSubmit(data: ProfileFormValues) {
+  function onSubmit() {
     setIsLoading(true);
     // Simulate API call
     setTimeout(() => {
-      console.log(data);
       setIsLoading(false);
       toast("Profile updated", {
         description: "Your profile has been updated successfully.",

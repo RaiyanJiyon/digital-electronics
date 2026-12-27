@@ -34,7 +34,6 @@ export default function CartPage() {
   const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   const { data: session, status } = useSession();
-  const userId = session?.user.id;
 
   useEffect(() => {
     const fetchCartItems = async () => {
@@ -134,28 +133,16 @@ export default function CartPage() {
     setIsCheckingOut(true);
 
     try {
-      const lineItems = cartItems.map((item) => ({
-        price_data: {
-          currency: "usd",
-          product_data: {
-            name: item.productName,
-            images: [item.productImage],
-          },
-          unit_amount: item.productPrice * 100,
-        },
-        quantity: item.quantity,
-      }));
-
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          userId: userId,
-          lineItems,
-          success_url: `${window.location.origin}/checkout/success`,
-          cancel_url: `${window.location.origin}/cart`,
+          items: cartItems.map((item) => ({
+            productId: item.productId,
+            quantity: item.quantity,
+          })),
         }),
       });
 

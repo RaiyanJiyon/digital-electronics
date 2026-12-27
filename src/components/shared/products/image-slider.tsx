@@ -30,7 +30,6 @@ const ImageSlider = ({
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const { data: session } = useSession();
-  const userId = session?.user.id;
 
   const handleThumbnailClick = (index: number) => setActiveImageIndex(index);
 
@@ -109,15 +108,13 @@ const ImageSlider = ({
       return;
     }
 
-    console.log(productId);
-
     try {
       const response = await fetch("/api/wishlist", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ productId, productName, productImage, userId }),
+        body: JSON.stringify({ productId }),
       });
 
       if (!response.ok) {
@@ -127,7 +124,6 @@ const ImageSlider = ({
       // Show success message
       toast.success("Product added to wishlist");
 
-      console.log("Successfully added to wishlist!");
       // Notify listeners that wishlist has changed
       if (typeof window !== "undefined") {
         window.dispatchEvent(new Event("wishlistUpdated"));
@@ -173,10 +169,6 @@ const ImageSlider = ({
         body: JSON.stringify({
           productId,
           quantity,
-          productName,
-          productImage,
-          productPrice: price,
-          userId: session.user.id,
         }),
       });
   
@@ -187,7 +179,6 @@ const ImageSlider = ({
       }
   
       toast.success(`${productName} added to cart`);
-      console.log("Cart item:", data);
       // Notify listeners that cart has changed
       if (typeof window !== "undefined") {
         window.dispatchEvent(new Event("cartUpdated"));

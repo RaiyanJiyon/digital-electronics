@@ -534,7 +534,6 @@ export default function AdminReviewsPage() {
                                   className="text-red-600"
                                   onClick={() => {
                                     // Add delete logic here
-                                    console.log("Deleting review:", review.id);
                                     setReviews(
                                       reviews.filter((r) => r.id !== review.id)
                                     );

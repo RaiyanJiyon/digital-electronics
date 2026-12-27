@@ -1,25 +1,24 @@
 import PageCover from "@/components/shared/page-cover";
 import FeatureProducts from "./components/feature-product";
+import { getProductPageData } from "@/lib/product-catalog";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Featured Products",
+  description: "Browse featured electronics selected for Digital Electronics customers.",
+};
 
 export default async function FeaturePage() {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/feature`,
-    {
-      cache: "no-store",
-    }
+  const { products } = await getProductPageData(
+    new URLSearchParams("rating=4.5&limit=60")
   );
-
-  if (!response.ok) throw new Error("Failed to fetch");
-
-  const { data: products } = await response.json();
 
   return (
     <>
-    {/* Page Cover */}
+      {/* Page Cover */}
       <PageCover prev="Home" next="Feature" />
-      <FeatureProducts initialProducts={products} />;
+      <FeatureProducts initialProducts={products} />
     </>
   );
 }

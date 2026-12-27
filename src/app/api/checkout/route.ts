@@ -1,36 +1,93 @@
+import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { z } from "zod";
+import { authOptions } from "@/app/api/auth/options";
+import {
+  buildCheckoutLineItems,
+  CheckoutValidationError,
+} from "@/lib/checkout-pricing";
+import { connectToDB } from "@/lib/connectDB";
+import { Product } from "@/models/product.model";
+import { Types } from "mongoose";
 
-// Initialize Stripe with your secret key
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
-  apiVersion: "2025-03-31.basil",
+const checkoutSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        productId: z.string().refine(Types.ObjectId.isValid),
+        quantity: z.number().int().min(1).max(100),
+      })
+    )
+    .min(1)
+    .max(100),
 });
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { userId, lineItems, success_url, cancel_url } = body;
+    const parsedBody = checkoutSchema.safeParse(await request.json());
+    if (!parsedBody.success) {
+      return NextResponse.json({ error: "Invalid checkout items" }, { status: 400 });
+    }
 
-    if (!lineItems || lineItems.length === 0) {
+    const secretKey = process.env.STRIPE_SECRET_KEY;
+    if (!secretKey) {
+      console.error("STRIPE_SECRET_KEY is not configured");
       return NextResponse.json(
-        { error: "No items provided for checkout" },
-        { status: 400 }
+        { error: "Checkout is not configured" },
+        { status: 503 }
       );
     }
 
-    // Create a checkout session
-    const session = await stripe.checkout.sessions.create({
+    const siteUrl =
+      process.env.NEXTAUTH_URL ??
+      (process.env.NODE_ENV === "development"
+        ? new URL(request.url).origin
+        : undefined);
+    if (!siteUrl) {
+      console.error("NEXTAUTH_URL is required for checkout redirects");
+      return NextResponse.json(
+        { error: "Checkout is not configured" },
+        { status: 503 }
+      );
+    }
+
+    await connectToDB();
+    const { items } = parsedBody.data;
+    const products = await Product.find({
+      _id: { $in: items.map((item) => item.productId) },
+      status: "accept",
+    }).lean();
+
+    let lineItems: Stripe.Checkout.SessionCreateParams.LineItem[];
+    try {
+      lineItems = buildCheckoutLineItems(items, products);
+    } catch (error) {
+      if (error instanceof CheckoutValidationError) {
+        return NextResponse.json(
+          { error: error.message },
+          { status: 400 }
+        );
+      }
+      throw error;
+    }
+
+    const authSession = await getServerSession(authOptions);
+    const stripe = new Stripe(secretKey, {
+      apiVersion: "2025-03-31.basil",
+    });
+    const checkoutSession = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
       line_items: lineItems,
       mode: "payment",
-      success_url,
-      cancel_url,
+      success_url: new URL("/checkout/success", siteUrl).toString(),
+      cancel_url: new URL("/cart", siteUrl).toString(),
       metadata: {
-        userId,
+        userId: authSession?.user.id ?? "guest",
       },
     });
 
-    return NextResponse.json({ sessionId: session.id });
+    return NextResponse.json({ sessionId: checkoutSession.id });
   } catch (error) {
     console.error("Stripe checkout error:", error);
     return NextResponse.json(

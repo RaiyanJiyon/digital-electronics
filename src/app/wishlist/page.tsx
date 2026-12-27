@@ -156,7 +156,6 @@ export default function WishlistPage() {
         body: JSON.stringify({
           productId,
           quantity: 1,
-          userId: session.user.id,
         }),
       });
 

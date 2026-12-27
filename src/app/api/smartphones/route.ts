@@ -9,6 +9,7 @@ export async function GET() {
     // Find all products with category "Smartphones"
     const smartphoneProducts = await Product.find({
       category: "Smartphones",
+      status: "accept",
     });
 
     return NextResponse.json(smartphoneProducts);

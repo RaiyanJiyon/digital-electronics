@@ -1,7 +1,7 @@
-import mongoose, { Document, Schema } from "mongoose";
+import mongoose, { Document, Schema, Types } from "mongoose";
 
 // Define the Product interface extending Mongoose Document
-export interface IProduct extends Document {
+export interface IProduct extends Document<Types.ObjectId> {
   productName: string;
   category: string;
   price: number;
@@ -49,4 +49,5 @@ const productSchema = new Schema<IProduct>(
 
 // Create and export the model
 export const Product =
-  mongoose.models.Product || mongoose.model<IProduct>("Product", productSchema);
+  (mongoose.models.Product as mongoose.Model<IProduct> | undefined) ??
+  mongoose.model<IProduct>("Product", productSchema);

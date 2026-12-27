@@ -1,9 +1,29 @@
-import { Blog as BlogType } from "@/app/types/types";
+import { requireApiAdmin } from "@/lib/api-auth";
 import { connectToDB } from "@/lib/connectDB";
+import { getBlogList } from "@/lib/blog-data";
 import { Blog } from "@/models/blog.model";
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+
+const blogSchema = z.object({
+  title: z.string().min(1),
+  date: z.string().min(1),
+  author: z.string().min(1),
+  excerpt: z.string().optional(),
+  category: z.string().optional(),
+  tags: z.array(z.string()).optional(),
+  coverImage: z.string().optional(),
+  content: z.string().optional(),
+  readTime: z.string().optional(),
+  status: z.enum(["draft", "published"]).optional(),
+  description: z.string().optional(),
+  image: z.string().optional(),
+});
 
 export async function POST(request: NextRequest) {
+  const auth = await requireApiAdmin();
+  if (auth.response) return auth.response;
+
   // Connect to the database with explicit error handling
   try {
     await connectToDB();
@@ -16,11 +36,15 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    // Parse the incoming JSON payload
-    const body: BlogType = await request.json();
+    const parsedBody = blogSchema.safeParse(await request.json().catch(() => null));
+    if (!parsedBody.success) {
+      return NextResponse.json(
+        { success: false, message: "Invalid blog data" },
+        { status: 400 }
+      );
+    }
 
-    // Create a new blog using Mongoose (no manual validation needed)
-    const newBlog = await Blog.create(body);
+    const newBlog = await Blog.create(parsedBody.data);
 
     // Return a success response
     return NextResponse.json({ success: true, data: newBlog }, { status: 201 });
@@ -53,11 +77,7 @@ export async function POST(request: NextRequest) {
 
 export async function GET() {
   try {
-    // Connect to the database
-    await connectToDB();
-
-    // Fetch all blogs, sorted by createdAt in descending order (newest first)
-    const blogs = await Blog.find().sort({ createdAt: -1 });
+    const blogs = await getBlogList();
 
     // Return a success response
     return NextResponse.json(

@@ -57,7 +57,7 @@ export const authOptions: NextAuthOptions = {
 
           return {
             id: user._id.toString(),
-            name: user.name,
+            name: [user.firstName, user.lastName].filter(Boolean).join(" "),
             email: user.email,
             role: user.role,
           };
@@ -84,13 +84,18 @@ export const authOptions: NextAuthOptions = {
           // Social logins (Google/Facebook)
           if (account.provider !== "credentials") {
             await connectToDB();
+            if (!user.email) {
+              throw new Error("OAuth provider did not return an email address");
+            }
             const existingUser = await User.findOne({ email: user.email });
 
             if (!existingUser) {
+              const [firstName = "", ...lastNameParts] = (user.name ?? "").split(/\s+/);
               const newUser = await User.create({
-                name: user.name || "Unnamed User",
+                firstName,
+                lastName: lastNameParts.join(" "),
                 email: user.email,
-                role: "user", // Default role for social logins
+                role: "user",
                 provider: account.provider,
               });
               token.role = newUser.role;
