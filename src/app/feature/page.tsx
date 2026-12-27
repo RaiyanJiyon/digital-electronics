@@ -1,4 +1,3 @@
-import PageCover from "@/components/shared/page-cover";
 import FeatureProducts from "./components/feature-product";
 import { getProductPageData } from "@/lib/product-catalog";
 import type { Metadata } from "next";
@@ -16,8 +15,6 @@ export default async function FeaturePage() {
 
   return (
     <>
-      {/* Page Cover */}
-      <PageCover prev="Home" next="Feature" />
       <FeatureProducts initialProducts={products} />
     </>
   );

@@ -1,5 +1,4 @@
 
-import PageCover from "@/components/shared/page-cover";
 import ProductCard from "@/components/shared/product-card";
 import { getProductPageData } from "@/lib/product-catalog";
 import type { Metadata } from "next";
@@ -16,9 +15,6 @@ export default async function SmartphonesPage() {
   );
   return (
     <div>
-      {/* Page Cover */}
-      <PageCover prev="Shop" next="Smartphones" />
-
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 container px-4 mx-auto my-14">
         {smartphones.map((product) => (
           <ProductCard key={product._id} product={product} />

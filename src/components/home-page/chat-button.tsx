@@ -20,7 +20,6 @@ const RELEVANT_KEYWORDS = [
   "smartwatch",
   "camera",
   "product",
-  "compare",
   "best",
   "buy",
   "recommend",

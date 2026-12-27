@@ -7,7 +7,6 @@ import Navbar from "@/components/layout/navbar/navbar";
 import AuthProvider from "@/services/AuthProvider";
 import { CartProvider } from "@/contexts/cart-context";
 import { WishlistProvider } from "@/contexts/wishlist-context";
-// Compare is now a dedicated page; no global modal/provider needed
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

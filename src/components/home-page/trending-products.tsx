@@ -14,9 +14,7 @@ import {
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { addToLocalCart, addToLocalWishlist } from "@/lib/localStorage";
-import { IoIosGitCompare } from "react-icons/io";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 // Hardcoded products
 const products: Product[] = [
@@ -157,7 +155,6 @@ const products: Product[] = [
 export default function TrendingProducts() {
   const { data: session } = useSession();
   const quantity = 1;
-  const router = useRouter();
 
   const handleWishlist = async (
     productId: string,
@@ -211,10 +208,6 @@ export default function TrendingProducts() {
       // Show error message
       toast.error("Failed to add product to wishlist");
     }
-  };
-
-  const handleCompare = (product: Product) => {
-    router.push(`/compare?left=${encodeURIComponent(product._id)}`);
   };
 
   const handleAddToCart = async (
@@ -355,20 +348,6 @@ export default function TrendingProducts() {
                 </TooltipContent>
               </Tooltip>
 
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={() => handleCompare(product)}
-                    className="p-2 border border-gray-300 rounded-md hover:bg-red-500 hover:text-white transition"
-                    aria-label="Add to compare and open compare page"
-                  >
-                    <IoIosGitCompare className="w-5 h-5" />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Add to compare</p>
-                </TooltipContent>
-              </Tooltip>
             </TooltipProvider>
           </div>
         </div>

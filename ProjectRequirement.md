@@ -104,9 +104,6 @@ The **Digital Electronics Hub** is a full-stack e-commerce application designed 
 ---
 
 ### 10. Advanced Features
-**Product Comparison:**
-- Compare features and specifications of selected products.❌
-
 **Customer Support:**
 - Integrated chat support using Socket.io.❌
 
@@ -180,7 +177,6 @@ The **Digital Electronics Hub** is a full-stack e-commerce application designed 
 - Backend validation and sanitization.❌
 
 ### Advanced Features
-- Product comparison.❌
 - Chat support.❌
 
 ### Testing

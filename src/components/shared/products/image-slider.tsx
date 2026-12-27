@@ -4,7 +4,7 @@ import { Heart, ShoppingCart, Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { FaStar, FaRegStar, FaStarHalfAlt } from "react-icons/fa";
-import { IoIosGitCompare, IoMdCheckmark } from "react-icons/io";
+import { IoMdCheckmark } from "react-icons/io";
 import { Product } from "@/app/types/types";
 import {
   Tooltip,
@@ -20,13 +20,9 @@ interface ImageSliderProps {
   product: Product;
   onAddToCart?: (product: Product, quantity: number) => void;
   onAddToWishlist?: (product: Product) => void;
-  onAddToCompare?: (product: Product) => void;
 }
 
-const ImageSlider = ({
-  product,
-  onAddToCompare,
-}: ImageSliderProps) => {
+const ImageSlider = ({ product }: ImageSliderProps) => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const { data: session } = useSession();
@@ -304,7 +300,7 @@ const ImageSlider = ({
             </div>
           </div>
 
-          {/* Wishlist and Compare */}
+          {/* Wishlist */}
           <TooltipProvider>
             <div className="order-3 flex items-center gap-2 sm:ml-1">
               <Tooltip>
@@ -325,21 +321,6 @@ const ImageSlider = ({
                 </TooltipTrigger>
                 <TooltipContent>
                   <p>Add to wishlist</p>
-                </TooltipContent>
-              </Tooltip>
-
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={() => onAddToCompare?.(product)}
-                    className="h-10 w-10 grid place-items-center rounded-lg border border-gray-300 hover:bg-red-500 hover:text-white transition"
-                    aria-label="Add to compare"
-                  >
-                    <IoIosGitCompare className="w-5 h-5" />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Add to compare</p>
                 </TooltipContent>
               </Tooltip>
             </div>

@@ -41,7 +41,7 @@ export async function POST(request: Request) {
   const prompt = `You are a helpful AI assistant for a digital e-commerce store.
 The user asked: "${parsedBody.data.message}"
 
-Help them find, compare, and understand digital products. Keep your response clear and helpful.`;
+Help them find and understand digital products. Keep your response clear and helpful.`;
 
   try {
     const response = await fetch(

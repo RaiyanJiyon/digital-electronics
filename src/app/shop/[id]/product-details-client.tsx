@@ -2,9 +2,7 @@
 
 import ImageSlider from "@/components/shared/products/image-slider";
 import TabSection from "@/components/shared/products/tab-section";
-import CompareProducts from "@/components/shared/products/compare-products";
 import BestSellersWidget from "@/components/shared/products/best-sellers-widget";
-import { useRouter } from "next/navigation";
 import { Product } from "@/app/types/types";
 import ProductCard from "@/components/shared/product-card";
 
@@ -100,12 +98,6 @@ const relatedProducts: Product[] = [
 ];
 
 const ProductDetailsPage = ({ product }: { product: Product }) => {
-  const router = useRouter();
-
-  const handleAddToCompare = (product: Product) => {
-    router.push(`/compare?left=${product._id}`);
-  };
-
   return (
     <div className="bg-gray-50">
       {/* Main Content Section */}
@@ -114,12 +106,11 @@ const ProductDetailsPage = ({ product }: { product: Product }) => {
           {/* Sidebar Widgets */}
           <div className="lg:w-1/4 space-y-8">
             <BestSellersWidget />
-            <CompareProducts />
           </div>
 
           {/* Product Details Area */}
           <div className="lg:w-3/4">
-            <ImageSlider product={product} onAddToCompare={handleAddToCompare} />
+            <ImageSlider product={product} />
             <TabSection product={product} />
           </div>
         </div>

@@ -23,7 +23,6 @@ export default function HtmlSitemapPage() {
       title: "Shop",
       links: [
         { href: "/shop", label: "All Products" },
-        { href: "/compare", label: "Compare" },
         // Category landing pages can be added here if available, e.g. /shop/category/phones
       ],
     },

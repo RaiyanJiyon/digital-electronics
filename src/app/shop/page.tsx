@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Shop Electronics",
   description:
-    "Browse and compare smartphones, computers, cameras, and other electronics.",
+    "Browse smartphones, computers, cameras, and other electronics.",
 };
 
 interface ShopPageProps {

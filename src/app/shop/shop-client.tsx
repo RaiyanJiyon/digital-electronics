@@ -3,7 +3,6 @@
 import type React from "react"
 
 import { useState, useCallback } from "react"
-import PageCover from "@/components/shared/page-cover"
 import ProductCard from "@/components/shared/product-card"
 import type { Product } from "../types/types"
 import { Filter, ChevronDown, ChevronUp, X } from "lucide-react"
@@ -223,7 +222,6 @@ const ShopPage = ({ initialProducts, initialTotal, availableBrands }: ShopClient
   return (
     <div>
       {/* Page Cover */}
-      <PageCover prev="Features" next="Shop" />
 
       {/* Main Content */}
       <div className="container px-4 mx-auto">
