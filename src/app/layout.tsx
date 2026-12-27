@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/navbar/navbar";
 import AuthProvider from "@/services/AuthProvider";
 import { CartProvider } from "@/contexts/cart-context";
 import { WishlistProvider } from "@/contexts/wishlist-context";
+import ChatButton from "@/components/home-page/chat-button";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,6 +44,7 @@ export default function RootLayout({
               <WishlistProvider>
                 <Navbar />
                 {children}
+                <ChatButton />
                 <Footer />
                 <Toaster />
               </WishlistProvider>

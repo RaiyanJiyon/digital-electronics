@@ -1,8 +1,9 @@
 "use client";
 
 import type React from "react";
-import { useState } from "react";
-import { MessageCircle, X, Send, Bot, User } from "lucide-react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { MessageCircle, X, Send, Bot, User, Trash2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import Link from "next/link";
 
@@ -24,23 +25,78 @@ interface Message {
   products?: RecommendedProduct[];
 }
 
+const CHAT_HISTORY_KEY = "digital-electronics-assistant-history-v1";
+const MAX_SAVED_MESSAGES = 60;
+
+function createWelcomeMessage(): Message {
+  return {
+    id: "welcome",
+    content: "Hello! Welcome to our electronics store. How can I help you today?",
+    sender: "ai",
+    timestamp: new Date(),
+  };
+}
+
 export default function ChatButton() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([createWelcomeMessage()]);
 
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "1",
-      content: "Hello! Welcome to our electronics store. How can I help you today?",
-      sender: "ai",
-      timestamp: new Date(Date.now() - 60000),
-    },
-  ]);
+  useEffect(() => {
+    try {
+      const savedHistory = window.localStorage.getItem(CHAT_HISTORY_KEY);
+      if (savedHistory) {
+        const parsedHistory: unknown = JSON.parse(savedHistory);
+        if (Array.isArray(parsedHistory)) {
+          const restoredMessages = parsedHistory
+            .filter(
+              (entry): entry is Omit<Message, "timestamp"> & { timestamp: string } =>
+                entry !== null &&
+                typeof entry === "object" &&
+                typeof entry.id === "string" &&
+                typeof entry.content === "string" &&
+                (entry.sender === "user" || entry.sender === "ai") &&
+                typeof entry.timestamp === "string"
+            )
+            .slice(-MAX_SAVED_MESSAGES)
+            .map((entry) => ({ ...entry, timestamp: new Date(entry.timestamp) }));
+
+          if (restoredMessages.length > 0) setMessages(restoredMessages);
+        }
+      }
+    } catch (error) {
+      console.error("Could not restore assistant chat history:", error);
+    } finally {
+      setHistoryLoaded(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!historyLoaded) return;
+
+    try {
+      window.localStorage.setItem(
+        CHAT_HISTORY_KEY,
+        JSON.stringify(messages.slice(-MAX_SAVED_MESSAGES))
+      );
+    } catch (error) {
+      console.error("Could not save assistant chat history:", error);
+    }
+  }, [historyLoaded, messages]);
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
   };
+
+  const clearHistory = () => {
+    setMessages([createWelcomeMessage()]);
+    setMessage("");
+  };
+
+  if (pathname.startsWith("/dashboard")) return null;
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,13 +178,24 @@ export default function ChatButton() {
               <Bot className="h-5 w-5 mr-2" />
               <h3 className="font-medium">Digital Assistant</h3>
             </div>
-            <button
-              onClick={toggleChat}
-              className="text-white hover:text-gray-200"
-              aria-label="Close chat"
-            >
-              <X className="h-5 w-5" />
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={clearHistory}
+                disabled={isLoading}
+                className="text-white hover:text-gray-200 disabled:opacity-50"
+                aria-label="Clear chat history"
+                title="Clear chat history"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+              <button
+                onClick={toggleChat}
+                className="text-white hover:text-gray-200"
+                aria-label="Close chat"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
           </div>
 
           {/* Chat Messages */}
