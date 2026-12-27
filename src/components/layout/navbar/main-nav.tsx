@@ -19,7 +19,6 @@ const MainNavigation = () => {
 
   const navLinks = [
     { name: "Shop", href: "/shop" },
-    { name: "Smartphones", href: "/smartphones" },
     { name: "Blog", href: "/blog" },
     { name: "About Us", href: "/about" },
     { name: "Contact Us", href: "/contact" },
