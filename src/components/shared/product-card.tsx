@@ -23,8 +23,12 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
   return (
     <div className="min-w-0 border border-gray-200 rounded-md p-2 min-[400px]:p-4 transition-all duration-300 hover:shadow-md">
-      {/* Product Image */}
-      <Link href={`/shop/${product._id}`}>
+      <Link
+        href={`/shop/${product._id}`}
+        className="block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+        aria-label={`View ${product.productName} details`}
+      >
+        {/* Product Image */}
         <div className="relative h-48 min-[400px]:h-64 mb-3 min-[400px]:mb-4 cursor-pointer">
           <Image
             src={product.images[0] || "/placeholder.svg"}
@@ -34,10 +38,9 @@ const ProductCard = ({ product }: ProductCardProps) => {
             sizes="(max-width: 359px) 100vw, (max-width: 767px) 50vw, 33vw"
           />
         </div>
-      </Link>
 
-      {/* Product Information */}
-      <div>
+        {/* Product Information */}
+        <div>
         <h3 className="text-sm min-[400px]:text-base text-gray-800 font-medium mb-3 min-[400px]:mb-4 truncate">
           {product.productName}
         </h3>
@@ -48,7 +51,8 @@ const ProductCard = ({ product }: ProductCardProps) => {
           </span>
           <div className="flex">{renderStars(product.rating)}</div>
         </div>
-      </div>
+        </div>
+      </Link>
     </div>
   );
 };
