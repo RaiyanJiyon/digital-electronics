@@ -25,6 +25,9 @@ export async function POST(request: NextRequest) {
   try {
     // Parse the incoming JSON payload
     const body: ProductType = await request.json();
+    body.images = Array.isArray(body.images)
+      ? body.images.map((image) => image.trim()).filter(Boolean)
+      : body.images;
 
     // Create a new product using Mongoose (no manual validation needed)
     const newProduct = await Product.create(body);

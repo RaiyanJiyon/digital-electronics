@@ -30,11 +30,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid checkout items" }, { status: 400 });
     }
 
-    const secretKey = process.env.STRIPE_SECRET_KEY;
-    if (!secretKey) {
-      console.error("STRIPE_SECRET_KEY is not configured");
+    const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
+    if (!secretKey || !/^sk_(test|live)_/.test(secretKey)) {
+      console.error(
+        "STRIPE_SECRET_KEY is missing or is not a Stripe secret key (expected sk_test_ or sk_live_ prefix)"
+      );
       return NextResponse.json(
-        { error: "Checkout is not configured" },
+        {
+          error:
+            "Stripe checkout needs a secret key beginning with sk_test_ or sk_live_. Check STRIPE_SECRET_KEY in .env and restart the server.",
+        },
         { status: 503 }
       );
     }

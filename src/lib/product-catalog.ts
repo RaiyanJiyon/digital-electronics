@@ -112,7 +112,10 @@ export async function getProductPageData(
     size: product.size,
     manufacturer: product.manufacturer,
     productTypes: product.productTypes,
-    images: product.images,
+    // Product records can contain whitespace from manually entered URLs.
+    // Next/Image rejects a URL with trailing spaces, so clean URLs at the API
+    // boundary for both the storefront and admin product list.
+    images: product.images.map((image) => image.trim()).filter(Boolean),
     email: product.email,
     phoneNumber: product.phoneNumber,
     address: product.address,

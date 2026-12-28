@@ -140,11 +140,13 @@ export default function CartPage() {
         }),
       });
 
+      const result: { checkoutUrl?: unknown; error?: string } =
+        await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error("Failed to create checkout session");
+        throw new Error(result.error || "Failed to create checkout session");
       }
 
-      const { checkoutUrl } = await response.json();
+      const { checkoutUrl } = result;
       if (typeof checkoutUrl !== "string" || !checkoutUrl) {
         throw new Error("Checkout URL was not returned");
       }
@@ -154,7 +156,9 @@ export default function CartPage() {
       console.error("Error during checkout:", err);
       toast("Checkout Error", {
         description:
-          "There was a problem processing your checkout. Please try again.",
+          err instanceof Error
+            ? err.message
+            : "There was a problem processing your checkout. Please try again.",
       });
     } finally {
       setIsCheckingOut(false);

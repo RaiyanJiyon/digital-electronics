@@ -114,6 +114,20 @@ export const authOptions: NextAuthOptions = {
           console.error("JWT callback error:", error);
           token.error = "AUTH_ERROR";
         }
+      } else if (token.id) {
+        // Roles may change while a JWT session is still active. Refresh the
+        // role from the database so newly promoted admins can access the
+        // dashboard and demoted accounts lose access without waiting 30 days.
+        try {
+          await connectToDB();
+          const currentUser = await User.findById(token.id).select("role").lean();
+          token.role = currentUser?.role ?? "user";
+        } catch (error) {
+          console.error("JWT role refresh error:", error);
+          // Fail closed if authorization data cannot be verified.
+          token.role = "user";
+          token.error = "AUTH_ERROR";
+        }
       }
       return token;
     },
