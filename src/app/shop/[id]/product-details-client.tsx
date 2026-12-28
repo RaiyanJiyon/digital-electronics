@@ -1,5 +1,3 @@
-"use client";
-
 import ImageSlider from "@/components/shared/products/image-slider";
 import TabSection from "@/components/shared/products/tab-section";
 import BestSellersWidget from "@/components/shared/products/best-sellers-widget";
