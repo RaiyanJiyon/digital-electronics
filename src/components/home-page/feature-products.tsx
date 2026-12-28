@@ -1,7 +1,7 @@
 "use client";
 
 import type React from "react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import ProductCard from "../shared/product-card";
@@ -9,9 +9,17 @@ import { Product } from "@/app/types/types";
 import Loading from "@/app/loading";
 
 // Define props for the FeatureProducts component
+const DEFAULT_FEATURE_CATEGORIES = [
+  "SMARTPHONES",
+  "LAPTOP",
+  "COMPUTERS",
+  "SMART TELEVISIONS",
+  "DIGITAL CAMERAS",
+];
+
 interface CategoryTabsProps {
   title?: string;
-  categories: string[];
+  categories?: string[];
   activeCategory?: string;
   onCategoryChange?: (category: string) => void;
   className?: string;
@@ -19,17 +27,12 @@ interface CategoryTabsProps {
 
 const FeatureProducts: React.FC<CategoryTabsProps> = ({
   title = "Feature Products", // Default title
-  categories = [
-    "SMARTPHONES",
-    "LAPTOP",
-    "COMPUTERS",
-    "SMART TELEVISIONS",
-    "DIGITAL CAMERAS",
-  ],
+  categories: providedCategories,
   activeCategory,
   onCategoryChange,
   className,
 }) => {
+  const categories = providedCategories ?? DEFAULT_FEATURE_CATEGORIES;
   const [active, setActive] = useState(activeCategory || categories[0]);
   const [isOpen, setIsOpen] = useState(false); // Dropdown visibility state
   const [products, setProducts] = useState<Product[]>([]); // Products fetched from the API
@@ -45,7 +48,7 @@ const FeatureProducts: React.FC<CategoryTabsProps> = ({
   };
 
   // Fetch products from the API
-  const fetchProducts = async () => {
+  const fetchProducts = useCallback(async () => {
     try {
       setLoading(true);
       const res = await fetch(`/api/feature`); // Fetch products with pagination
@@ -59,15 +62,19 @@ const FeatureProducts: React.FC<CategoryTabsProps> = ({
       const availableCategories = Array.from(
         new Set(fetchedProducts.map((product) => product.category).filter(Boolean))
       );
-      if (!availableCategories.some((category) => category.toLowerCase() === active.toLowerCase())) {
-        setActive(availableCategories[0] ?? categories[0]);
-      }
+      setActive((current) =>
+        availableCategories.some(
+          (category) => category.toLowerCase() === current.toLowerCase()
+        )
+          ? current
+          : availableCategories[0] ?? categories[0]
+      );
     } catch (error) {
       console.error("Error fetching products:", error);
     } finally {
       setLoading(false);
     }
-  };
+  }, [categories]);
 
   const availableCategories = Array.from(
     new Set(products.map((product) => product.category).filter(Boolean))
@@ -79,8 +86,8 @@ const FeatureProducts: React.FC<CategoryTabsProps> = ({
 
   // Fetch products on component mount
   useEffect(() => {
-    fetchProducts();
-  }, []);
+    void fetchProducts();
+  }, [fetchProducts]);
 
   if (loading) {
     return <Loading />;

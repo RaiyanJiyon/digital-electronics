@@ -73,11 +73,8 @@ export async function POST(request: Request) {
     }
 
     const authSession = await getServerSession(authOptions);
-    const stripe = new Stripe(secretKey, {
-      apiVersion: "2025-03-31.basil",
-    });
+    const stripe = new Stripe(secretKey);
     const checkoutSession = await stripe.checkout.sessions.create({
-      payment_method_types: ["card"],
       line_items: lineItems,
       mode: "payment",
       success_url: new URL("/checkout/success", siteUrl).toString(),
@@ -87,7 +84,11 @@ export async function POST(request: Request) {
       },
     });
 
-    return NextResponse.json({ sessionId: checkoutSession.id });
+    if (!checkoutSession.url) {
+      throw new Error("Stripe did not return a checkout URL");
+    }
+
+    return NextResponse.json({ checkoutUrl: checkoutSession.url });
   } catch (error) {
     console.error("Stripe checkout error:", error);
     return NextResponse.json(

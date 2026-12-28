@@ -81,7 +81,7 @@ const ShopPage = ({ initialProducts, initialTotal, availableBrands }: ShopClient
   )
 
   // Sidebar content reused for mobile drawer and desktop sticky panel
-  const SidebarContent = () => (
+  const renderSidebarContent = () => (
     <>
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-lg font-semibold">Filters</h2>
@@ -259,7 +259,7 @@ const ShopPage = ({ initialProducts, initialTotal, availableBrands }: ShopClient
                   <X className="h-5 w-5" />
                 </Button>
               </div>
-              <SidebarContent />
+              {renderSidebarContent()}
             </div>
           </div>
         )}
@@ -267,7 +267,7 @@ const ShopPage = ({ initialProducts, initialTotal, availableBrands }: ShopClient
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 my-10">
           {/* Left Sidebar */}
           <div className="hidden lg:block bg-white/80 backdrop-blur supports-[-webkit-backdrop-filter]:bg-white/80 p-4 rounded-xl border shadow-sm lg:sticky lg:top-28 self-start max-h-[80vh] overflow-auto">
-            <SidebarContent />
+            {renderSidebarContent()}
           </div>
 
           {/* Products Grid */}

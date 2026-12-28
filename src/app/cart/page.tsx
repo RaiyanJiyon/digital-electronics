@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Trash2, ShoppingBag, Loader2, ArrowRight } from "lucide-react";
-import { loadStripe } from "@stripe/stripe-js";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,11 +17,6 @@ import {
   getLocalCart,
   removeFromLocalCart,
 } from "@/lib/localStorage";
-
-// Initialize Stripe
-const stripePromise = loadStripe(
-  process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "pk_test_key"
-);
 
 export default function CartPage() {
   const router = useRouter();
@@ -150,15 +144,12 @@ export default function CartPage() {
         throw new Error("Failed to create checkout session");
       }
 
-      const { sessionId } = await response.json();
-
-      const stripe = await stripePromise;
-      if (stripe) {
-        const { error } = await stripe.redirectToCheckout({ sessionId });
-        if (error) {
-          throw new Error(error.message);
-        }
+      const { checkoutUrl } = await response.json();
+      if (typeof checkoutUrl !== "string" || !checkoutUrl) {
+        throw new Error("Checkout URL was not returned");
       }
+
+      window.location.assign(checkoutUrl);
     } catch (err) {
       console.error("Error during checkout:", err);
       toast("Checkout Error", {

@@ -336,7 +336,7 @@ export default function AnalyticsDashboard() {
                         fill="#9c27b0"
                         dataKey="value"
                         label={({ name, percent }) =>
-                          `${name}: ${(percent * 100).toFixed(0)}%`
+                          `${name}: ${((percent ?? 0) * 100).toFixed(0)}%`
                         }
                       >
                         {orderStatusData.map((entry, index) => (
@@ -374,7 +374,7 @@ export default function AnalyticsDashboard() {
                         fill="#9c27b0"
                         dataKey="value"
                         label={({ name, percent }) =>
-                          `${name}: ${(percent * 100).toFixed(0)}%`
+                          `${name}: ${((percent ?? 0) * 100).toFixed(0)}%`
                         }
                       >
                         {trafficSources.map((entry, index) => (
@@ -521,7 +521,7 @@ export default function AnalyticsDashboard() {
                         fill="#9c27b0"
                         dataKey="value"
                         label={({ name, percent }) =>
-                          `${name}: ${(percent * 100).toFixed(0)}%`
+                          `${name}: ${((percent ?? 0) * 100).toFixed(0)}%`
                         }
                       >
                         {customerSegmentation.map((entry, index) => (
