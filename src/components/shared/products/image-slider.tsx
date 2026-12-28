@@ -192,7 +192,7 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
       {/* Image Gallery */}
-      <div className="space-y-4">
+      <div className="order-2 space-y-4 md:order-1">
         <div className="border border-gray-300 rounded-lg p-4 bg-white">
           <div className="relative aspect-square">
             <Image
@@ -200,6 +200,7 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
               alt={product.productName}
               fill
               className="object-contain"
+              sizes="(max-width: 767px) 100vw, 50vw"
             />
           </div>
         </div>
@@ -214,6 +215,8 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
                   : "border-gray-300 hover:border-red-500"
               }`}
               onClick={() => handleThumbnailClick(index)}
+              aria-label={`Show ${product.productName} image ${index + 1}`}
+              aria-pressed={index === activeImageIndex}
             >
               <div className="relative aspect-square">
                 <Image
@@ -221,6 +224,7 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
                   alt={`${product.productName} thumbnail ${index + 1}`}
                   fill
                   className="object-contain"
+                  sizes="(max-width: 767px) 25vw, 12vw"
                 />
               </div>
             </button>
@@ -229,7 +233,7 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
       </div>
 
       {/* Product Info */}
-      <div className="space-y-4">
+      <div className="order-1 space-y-4 md:order-2">
         <h1 className="text-2xl font-bold">{product.productName}</h1>
         <div className="text-xl font-semibold text-red-500">
           ${product.price.toFixed(2)}
@@ -237,10 +241,7 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
 
         <div className="flex items-center gap-4">
           <div className="flex">{renderStars(product.rating)}</div>
-          <span className="text-sm text-gray-600">1 Review</span>
-          <button className="text-sm text-blue-600 hover:underline">
-            Add Your Review
-          </button>
+          <span className="text-sm text-gray-600">Reviews coming soon</span>
         </div>
 
         <div className="flex items-center gap-2 text-blue-500 font-medium text-sm">
@@ -277,7 +278,7 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
             <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden">
               <button
                 onClick={decrementQuantity}
-                className="grid place-items-center h-10 w-10 border-r border-gray-300 hover:bg-gray-100 active:bg-gray-200"
+                className="grid place-items-center h-11 w-11 border-r border-gray-300 hover:bg-gray-100 active:bg-gray-200"
                 aria-label="Decrease quantity"
               >
                 <Minus className="w-4 h-4" />
@@ -286,13 +287,13 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
                 type="number"
                 value={quantity}
                 onChange={handleQuantityChange}
-                className="w-14 h-10 text-center focus:outline-none"
+                className="w-14 h-11 text-center focus:outline-none"
                 min="1"
                 aria-label="Quantity"
               />
               <button
                 onClick={incrementQuantity}
-                className="grid place-items-center h-10 w-10 border-l border-gray-300 hover:bg-gray-100 active:bg-gray-200"
+                className="grid place-items-center h-11 w-11 border-l border-gray-300 hover:bg-gray-100 active:bg-gray-200"
                 aria-label="Increase quantity"
               >
                 <Plus className="w-4 h-4" />
@@ -313,7 +314,7 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
                         product.images[0]
                       )
                     }
-                    className="h-10 w-10 grid place-items-center rounded-lg border border-gray-300 hover:bg-red-500 hover:text-white transition"
+                    className="h-11 w-11 grid place-items-center rounded-lg border border-gray-300 hover:bg-red-500 hover:text-white transition"
                     aria-label="Add to wishlist"
                   >
                     <Heart className="w-5 h-5" />

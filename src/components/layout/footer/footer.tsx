@@ -84,8 +84,8 @@ const Footer = () => {
               SITE MAP
             </Link>
             <span className="text-gray-600">|</span>
-            <Link href="/orders" className="text-gray-400 hover:text-white">
-              ORDERS AND RETURNS
+            <Link href="/track-order" className="text-gray-400 hover:text-white">
+              TRACK AN ORDER
             </Link>
             <span className="text-gray-600">|</span>
             <Link href="/contact" className="text-gray-400 hover:text-white">
@@ -94,11 +94,7 @@ const Footer = () => {
           </div>
 
           <p className="text-gray-400 text-center text-sm mb-6">
-            **$50 off orders $350+ with the code BOO50. $75 off orders $500+
-            with the code BOO75. $150 off orders $1000+ with the code BOO150.
-            Valid from October 28, 2016 to October 31, 2016. Offer may not be
-            combined with any other offers or promotions, is non-exchangeable
-            and non-refundable. Offer valid within the US only.
+            Product prices and availability are listed on each product page. Review your order details at checkout.
           </p>
 
           <div className="flex justify-center">
@@ -115,10 +111,7 @@ const Footer = () => {
       {/* Copyright */}
       <div className="border-t border-gray-500 py-4 mt-6">
         <div className="container mx-auto px-4 text-center text-gray-400 text-sm">
-          SM Digital © 2019 Demo Store. All Rights Reserved. Designed by
-          <Link href="#" className="text-red-500 ml-1 font-bold">
-            MagenTech.Com
-          </Link>
+          Digital Electronics © {new Date().getFullYear()}. All rights reserved.
         </div>
       </div>
     </footer>

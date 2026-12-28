@@ -171,7 +171,7 @@ export default function ChatButton() {
 
       {/* Chat Modal */}
       {isOpen && (
-        <div className="fixed bottom-24 top-4 right-6 w-[350px] sm:w-[400px] h-[500px] bg-white rounded-lg shadow-xl flex flex-col z-50 border border-gray-200">
+        <div className="fixed inset-x-3 bottom-20 h-[min(500px,calc(100dvh-6rem))] max-h-[calc(100dvh-6rem)] bg-white rounded-lg shadow-xl flex flex-col z-50 border border-gray-200 sm:inset-x-auto sm:right-6 sm:w-[400px]">
           {/* Chat Header */}
           <div className="bg-red-600 text-white px-4 py-3 rounded-t-lg flex justify-between items-center">
             <div className="flex items-center">
@@ -284,12 +284,12 @@ export default function ChatButton() {
               onChange={(e) => setMessage(e.target.value)}
               aria-label="Message the digital assistant"
               placeholder="Type your message..."
-              className="flex-1 border border-gray-300 rounded-l-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent h-10"
+              className="min-w-0 flex-1 border border-gray-300 rounded-l-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent h-10"
             />
             <button
               type="submit"
               aria-label="Send message"
-              className="bg-red-600 text-white px-4 py-2 rounded-r-md hover:bg-red-700 transition-colors h-10 disabled:opacity-50"
+              className="shrink-0 bg-red-600 text-white px-4 py-2 rounded-r-md hover:bg-red-700 transition-colors h-10 disabled:opacity-50"
               disabled={!message.trim() || isLoading}
             >
               <Send className="h-5 w-5" />

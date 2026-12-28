@@ -101,7 +101,7 @@ const MobileNavTabs: React.FC<MobileNavTabsProps> = ({ onClose }) => {
               <li key={item.name} className="px-4">
                 <Link
                   href={item.href}
-                  className="block hover:text-red-500"
+                  className="flex min-h-11 items-center hover:text-red-500"
                   onClick={(e) => {
                     e.preventDefault(); // Prevent default behavior
                     handleLinkClick(); // Close the menu
@@ -121,7 +121,7 @@ const MobileNavTabs: React.FC<MobileNavTabsProps> = ({ onClose }) => {
               <li key={item.name} className="px-4">
                 <Link
                   href={item.href}
-                  className="flex items-center justify-between text-black uppercase"
+                  className="flex min-h-11 items-center justify-between text-black uppercase"
                   onClick={(e) => {
                     e.preventDefault(); // Prevent default behavior
                     handleLinkClick(); // Close the menu

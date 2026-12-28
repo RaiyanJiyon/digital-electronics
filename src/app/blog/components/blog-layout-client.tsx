@@ -28,9 +28,11 @@ export default function BlogLayoutClient({ blogs, children }: Props) {
   }, [blogs, query]);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 container px-4 mx-auto my-14">
+    <div className="container px-4 mx-auto my-14">
+      <h1 className="text-3xl font-bold mb-6">Technology Blog</h1>
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
       {/* Blog Cards Section */}
-      <div className="grid col-span-1 lg:col-span-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+      <div className="order-2 lg:order-1 grid min-w-0 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 lg:col-span-3">
         {filtered.length > 0 ? (
           filtered.map((blog) => <BlogCard key={blog._id} blog={blog} />)
         ) : (
@@ -41,9 +43,10 @@ export default function BlogLayoutClient({ blogs, children }: Props) {
       </div>
 
       {/* Sidebar Section */}
-      <div className="space-y-6">
+      <div className="order-1 lg:order-2 space-y-6">
         <SearchWidget value={query} onChange={setQuery} onSubmit={() => {}} />
         {children}
+      </div>
       </div>
     </div>
   );

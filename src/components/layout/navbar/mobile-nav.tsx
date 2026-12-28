@@ -13,8 +13,8 @@ const MobileNav = () => {
       <div>
         <Sheet>
           <SheetTrigger asChild>
-            <button>
-              <GiHamburgerMenu className="w-10 h-10 text-white" />
+            <button aria-label="Open navigation menu" className="grid h-11 w-11 place-items-center">
+              <GiHamburgerMenu className="w-8 h-8 text-white" />
             </button>
           </SheetTrigger>
           <SheetContent side="left" className="p-0">
@@ -38,12 +38,13 @@ const MobileNav = () => {
             width={100}
             height={60}
             className="h-14 w-auto"
+            priority
           />
         </div>
       </Link>
       <div>
-        <Link href="/cart" aria-label="Open cart" className="inline-flex">
-          <ShoppingBag className="w-10 h-10 text-white" />
+        <Link href="/cart" aria-label="Open cart" className="grid h-11 w-11 place-items-center">
+          <ShoppingBag className="w-8 h-8 text-white" />
         </Link>
       </div>
     </div>

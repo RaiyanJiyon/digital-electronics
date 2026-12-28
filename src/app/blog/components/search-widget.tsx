@@ -29,7 +29,8 @@ const SearchWidget = ({ value, onChange, onSubmit }: Props) => {
         />
         <Button
           type="submit"
-          className="bg-black hover:bg-gray-800 rounded-l-none px-3"
+          aria-label="Search blog posts"
+          className="h-11 min-w-11 bg-black hover:bg-gray-800 rounded-l-none px-3"
         >
           <Search className="w-4 h-4 text-white" />
         </Button>

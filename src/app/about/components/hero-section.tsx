@@ -22,7 +22,7 @@ const HeroSection = () => {
           </p>
 
           <Link
-            href="#"
+            href="/shop"
             className="inline-flex items-center gap-4 text-gray-700 hover:text-gray-900 group"
           >
             <div className="bg-black w-28 h-0.5"></div>
@@ -41,8 +41,8 @@ const HeroSection = () => {
               alt="Smart home interface with IoT devices"
               width={480}
               height={310}
-              layout="responsive"
               className="h-auto"
+              sizes="(max-width: 1023px) 100vw, 50vw"
             />
           </div>
         </div>

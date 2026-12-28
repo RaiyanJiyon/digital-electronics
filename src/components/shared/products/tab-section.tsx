@@ -14,7 +14,7 @@ const TabSection: React.FC<TabSectionProps> = ({ product }) => {
   const tabs = [
     { id: "details", label: "Details" },
     { id: "moreInfo", label: "More Information" },
-    { id: "reviews", label: "Reviews (1)" },
+    { id: "reviews", label: "Reviews" },
     { id: "custom", label: "Custom Tabs" },
   ];
 
@@ -142,11 +142,8 @@ const TabSection: React.FC<TabSectionProps> = ({ product }) => {
           <div className="space-y-4">
             <div className="bg-gray-50 p-4 rounded-md text-sm md:text-base">
               <p className="text-gray-700">
-                No reviews yet. Be the first to review this product!
+                Customer reviews are not available for this product yet.
               </p>
-              <button className="mt-2 text-red-500 font-medium hover:underline">
-                Write a Review
-              </button>
             </div>
           </div>
         )}

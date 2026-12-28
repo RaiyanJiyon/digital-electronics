@@ -86,7 +86,7 @@ const ShopPage = ({ initialProducts, initialTotal, availableBrands }: ShopClient
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-lg font-semibold">Filters</h2>
         {isFilterApplied && (
-          <Button variant="ghost" size="sm" onClick={clearFilters} className="text-red-600 hover:text-red-700 p-0 h-auto">
+          <Button variant="ghost" size="sm" onClick={clearFilters} className="min-h-11 text-red-600 hover:text-red-700 p-2 h-auto">
             <X className="h-4 w-4 mr-1" /> Clear all
           </Button>
         )}
@@ -161,7 +161,7 @@ const ShopPage = ({ initialProducts, initialTotal, availableBrands }: ShopClient
   // Generate pagination items
   const renderPaginationItems = () => {
     const items = []
-    const maxVisiblePages = 5
+    const maxVisiblePages = 3
 
     // Always show first page
     items.push(
@@ -225,19 +225,21 @@ const ShopPage = ({ initialProducts, initialTotal, availableBrands }: ShopClient
 
       {/* Main Content */}
       <div className="container px-4 mx-auto">
+        <h1 className="text-2xl font-bold mb-5">Shop Electronics</h1>
+
         {/* Mobile Filter Toggle */}
-        <div className="lg:hidden flex justify-between items-center mb-4">
-          <Button variant="outline" className="flex items-center gap-2" onClick={() => setShowFilters(!showFilters)}>
+        <div className="lg:hidden flex flex-wrap justify-between items-center gap-3 mb-4">
+          <Button variant="outline" className="flex items-center gap-2 min-h-11" onClick={() => setShowFilters(!showFilters)}>
             <Filter className="h-4 w-4" />
             Filters
             {showFilters ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </Button>
 
-          <div className="flex items-center">
-            <label htmlFor="mobile-sort" className="text-sm mr-2">
-              Sort by:
+          <div className="flex min-w-0 items-center">
+            <label htmlFor="mobile-sort" className="text-sm mr-2 shrink-0">
+              Sort:
             </label>
-            <select id="mobile-sort" className="text-sm border rounded p-1" value={sortBy} onChange={handleSortChange}>
+            <select id="mobile-sort" className="min-w-0 max-w-[120px] text-sm border rounded p-2" value={sortBy} onChange={handleSortChange}>
               <option value="newest">Newest</option>
               <option value="price_low">Price: Low to High</option>
               <option value="price_high">Price: High to Low</option>
@@ -253,7 +255,7 @@ const ShopPage = ({ initialProducts, initialTotal, availableBrands }: ShopClient
             <div className="absolute left-0 top-0 h-full w-11/12 max-w-sm bg-white p-4 border-r shadow-xl overflow-auto">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-base font-semibold">Filters</h3>
-                <Button variant="ghost" size="icon" aria-label="Close filters" onClick={() => setShowFilters(false)}>
+                <Button variant="ghost" size="icon" className="h-11 w-11" aria-label="Close filters" onClick={() => setShowFilters(false)}>
                   <X className="h-5 w-5" />
                 </Button>
               </div>
@@ -262,14 +264,14 @@ const ShopPage = ({ initialProducts, initialTotal, availableBrands }: ShopClient
           </div>
         )}
 
-        <div className="grid sm:grid-cols-4 gap-6 my-10">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 my-10">
           {/* Left Sidebar */}
           <div className="hidden lg:block bg-white/80 backdrop-blur supports-[-webkit-backdrop-filter]:bg-white/80 p-4 rounded-xl border shadow-sm lg:sticky lg:top-28 self-start max-h-[80vh] overflow-auto">
             <SidebarContent />
           </div>
 
           {/* Products Grid */}
-          <div className="col-span-4 lg:col-span-3">
+          <div className="min-w-0 col-span-1 lg:col-span-3">
             {/* Sort and Results Count - Desktop */}
             <div className="hidden lg:flex justify-between items-center mb-6">
               <p className="text-sm text-gray-600">

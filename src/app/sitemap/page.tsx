@@ -36,7 +36,7 @@ export default function HtmlSitemapPage() {
     {
       title: "Account & Orders",
       links: [
-        { href: "/orders", label: "Orders & Returns" },
+        { href: "/track-order", label: "Track an Order" },
         // Add /auth/login etc. if present in the project
       ],
     },

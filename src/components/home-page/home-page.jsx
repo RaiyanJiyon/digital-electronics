@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Banner from "./banner";
-import CantFind from "./cant-find";
 import BestSellersWidget from "../shared/products/best-sellers-widget";
 import ServiceHighlights from "./service-highlights";
 import TestimonialSlider from "./testimonial-slider";
@@ -20,11 +19,6 @@ export default function HomePage() {
             <div className="flex flex-col lg:flex-row justify-between gap-6 w-[98%] max-w-[1920px] mx-auto mt-16 px-4">
                 {/* Left Sidebar (20% width on large screens) */}
                 <div className="w-full lg:w-[20%] space-y-8">
-                    {/* CantFind Component */}
-                    <div className="mb-4">
-                        <CantFind />
-                    </div>
-
                     {/* Left Sidebar Images (Visible only on large screens) */}
                     <div className="hidden lg:flex w-full mb-8">
                         <Image

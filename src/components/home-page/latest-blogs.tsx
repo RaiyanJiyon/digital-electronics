@@ -90,6 +90,7 @@ const LatestBlogs: React.FC = () => {
                     alt={blog.title}
                     fill
                     className="object-cover hover:scale-105 transition-transform duration-300"
+                    sizes="(max-width: 768px) 90vw, 33vw"
                   />
                 </div>
 
@@ -122,11 +123,15 @@ const LatestBlogs: React.FC = () => {
             <button
               key={index}
               onClick={() => goToSlide(index)}
-              className={`w-2 h-2 rounded-full transition-colors duration-300 ${
-                index === activeIndex ? "bg-red-500" : "bg-gray-300"
-              }`}
+              className="grid h-11 w-11 place-items-center"
               aria-label={`Go to blog ${index + 1}`}
-            />
+            >
+              <span
+                className={`h-2 w-2 rounded-full transition-colors duration-300 ${
+                  index === activeIndex ? "bg-red-500" : "bg-gray-300"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

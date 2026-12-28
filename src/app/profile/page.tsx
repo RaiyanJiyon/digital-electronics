@@ -102,9 +102,10 @@ export default function SimpleProfilePage() {
 
   return (
     <div className="container mx-auto py-10 px-4 max-w-2xl">
+      <h1 className="mb-5 text-3xl font-bold">My Profile</h1>
       <Card>
         <CardHeader>
-          <CardTitle>My Profile</CardTitle>
+          <CardTitle>Personal Information</CardTitle>
           <CardDescription>Update your personal information.</CardDescription>
         </CardHeader>
         <CardContent>

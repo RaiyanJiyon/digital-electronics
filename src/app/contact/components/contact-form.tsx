@@ -51,10 +51,7 @@ const ContactForm = () => {
           Please check out our FAQ for quick insights on setup, features and troubleshooting.
         </p>
         <p className="text-sm text-gray-600">
-          Need an exchange/refund?{" "}
-          <a href="#" className="text-black font-semibold underline">
-            Submit your request here
-          </a>
+          Need an exchange or refund? Please contact our support team and we&apos;ll help with your request.
         </p>
         <p className="text-sm text-gray-600">Thank you and we look forward to connecting with you soon!</p>
       </div>

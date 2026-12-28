@@ -34,9 +34,11 @@ const Banner = () => {
                             <Image 
                                 src={bannerImage} 
                                 alt={`Banner image ${index + 1}`} 
-                                layout="responsive" 
                                 width={2000} 
                                 height={200} 
+                                sizes="100vw"
+                                priority={index === 0}
+                                style={{ width: "100%", height: "auto" }}
                             />
                         </SwiperSlide>
                     ))

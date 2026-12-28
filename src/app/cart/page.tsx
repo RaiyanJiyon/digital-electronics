@@ -226,6 +226,7 @@ export default function CartPage() {
                         alt={item.productName}
                         fill
                         className="object-cover"
+                        sizes="96px"
                       />
                     </div>
                     <div className="sm:ml-4 flex-1">

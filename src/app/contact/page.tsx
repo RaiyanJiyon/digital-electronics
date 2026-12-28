@@ -8,6 +8,7 @@ import React from "react";
 const ContactPage: React.FC = () => {
   return (
     <div>
+      <h1 className="container mx-auto px-4 pt-8 text-3xl font-bold">Contact Us</h1>
       <div className="mt-14">
         <ContactForm />
       </div>

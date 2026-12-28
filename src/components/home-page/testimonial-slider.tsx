@@ -108,11 +108,15 @@ const TestimonialSlider = () => {
             <button
               key={index}
               onClick={() => goToSlide(index)}
-              className={`w-2 h-2 rounded-full ${
-                index === activeIndex ? "bg-red-500" : "bg-gray-300"
-              }`}
+              className="grid h-11 w-11 place-items-center"
               aria-label={`Go to testimonial ${index + 1}`}
-            />
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  index === activeIndex ? "bg-red-500" : "bg-gray-300"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

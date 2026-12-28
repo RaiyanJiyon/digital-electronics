@@ -30,7 +30,7 @@ const FeatureProducts: React.FC<CategoryTabsProps> = ({
   onCategoryChange,
   className,
 }) => {
-  const [active, setActive] = useState(activeCategory || categories[0]); // Active tab/category
+  const [active, setActive] = useState(activeCategory || categories[0]);
   const [isOpen, setIsOpen] = useState(false); // Dropdown visibility state
   const [products, setProducts] = useState<Product[]>([]); // Products fetched from the API
   const [loading, setLoading] = useState(true); // Loading state
@@ -54,13 +54,28 @@ const FeatureProducts: React.FC<CategoryTabsProps> = ({
         return;
       }
       const data = await res.json();
-      setProducts(data.data); // Store fetched products in state
+      const fetchedProducts: Product[] = Array.isArray(data.data) ? data.data : [];
+      setProducts(fetchedProducts);
+      const availableCategories = Array.from(
+        new Set(fetchedProducts.map((product) => product.category).filter(Boolean))
+      );
+      if (!availableCategories.some((category) => category.toLowerCase() === active.toLowerCase())) {
+        setActive(availableCategories[0] ?? categories[0]);
+      }
     } catch (error) {
       console.error("Error fetching products:", error);
     } finally {
       setLoading(false);
     }
   };
+
+  const availableCategories = Array.from(
+    new Set(products.map((product) => product.category).filter(Boolean))
+  );
+  const visibleCategories = availableCategories.length ? availableCategories : categories;
+  const visibleProducts = products.filter(
+    (product) => product.category?.toLowerCase() === active.toLowerCase()
+  );
 
   // Fetch products on component mount
   useEffect(() => {
@@ -85,7 +100,8 @@ const FeatureProducts: React.FC<CategoryTabsProps> = ({
         <div className="relative xl:hidden">
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="w-full flex items-center justify-between border border-gray-300 rounded-md px-4 py-2 bg-white"
+            aria-expanded={isOpen}
+            className="min-h-11 w-full flex items-center justify-between border border-gray-300 rounded-md px-4 py-2 bg-white"
           >
             <span className="font-medium">{active}</span>
             <ChevronDown
@@ -98,7 +114,7 @@ const FeatureProducts: React.FC<CategoryTabsProps> = ({
           {/* Dropdown Menu */}
           {isOpen && (
             <div className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-md shadow-lg">
-              {categories.map((category) => (
+              {visibleCategories.map((category) => (
                 <button
                   key={category}
                   className={`w-full text-left px-4 py-2 hover:bg-gray-100 ${
@@ -115,7 +131,7 @@ const FeatureProducts: React.FC<CategoryTabsProps> = ({
 
         {/* Desktop Tabs (visible on large screens) */}
         <div className="hidden xl:flex space-x-2">
-          {categories.map((category) => (
+          {visibleCategories.map((category) => (
             <button
               key={category}
               className={`px-4 py-2 rounded-md font-medium text-sm transition-colors ${
@@ -133,17 +149,10 @@ const FeatureProducts: React.FC<CategoryTabsProps> = ({
 
       {/* Render Filtered Products */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 mt-6">
-        {products.filter(
-          (product) => product.category?.toLowerCase() === active.toLowerCase()
-        ).length > 0 ? (
-          products
-            .filter(
-              (product) =>
-                product.category?.toLowerCase() === active.toLowerCase()
-            )
-            .map((product) => (
+        {visibleProducts.length > 0 ? (
+          visibleProducts.map((product) => (
               <ProductCard key={product._id} product={product} />
-            ))
+          ))
         ) : (
           <div className="text-center text-gray-500 col-span-full mt-10 mb-3">
             No products available for this category.

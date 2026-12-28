@@ -14,8 +14,9 @@ export default async function FeaturePage() {
   );
 
   return (
-    <>
+    <div>
+      <h1 className="container mx-auto px-4 pt-8 text-3xl font-bold">Featured Products</h1>
       <FeatureProducts initialProducts={products} />
-    </>
+    </div>
   );
 }
