@@ -8,8 +8,11 @@ import CategoryTabs from "./category-tabs";
 import PopularCategories from "./popular-categories";
 import FeatureProducts from "./feature-products";
 import TrendingProducts from "./trending-products";
+import { getBlogList } from "@/lib/blog-data";
 
-export default function HomePage() {
+export default async function HomePage() {
+    const blogs = (await getBlogList()).slice(0, 3);
+
     return (
         <div>
             {/* Main Banner */}
@@ -54,7 +57,7 @@ export default function HomePage() {
 
                     {/* Latest Blogs */}
                     <div className="mb-20">
-                        <LatestBlogs />
+                        <LatestBlogs blogs={blogs} />
                     </div>
                 </div>
 

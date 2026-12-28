@@ -7,10 +7,11 @@ import { Blog } from "@/app/types/types";
 
 type Props = {
   blogs: Blog[];
+  activeCategory?: string;
   children?: React.ReactNode; // sidebar widgets below the search
 };
 
-export default function BlogLayoutClient({ blogs, children }: Props) {
+export default function BlogLayoutClient({ blogs, activeCategory, children }: Props) {
   const [query, setQuery] = React.useState("");
 
   const normalized = (s: string) => s.toLowerCase();
@@ -37,7 +38,9 @@ export default function BlogLayoutClient({ blogs, children }: Props) {
           filtered.map((blog) => <BlogCard key={blog._id} blog={blog} />)
         ) : (
           <div className="col-span-full text-center text-gray-500 py-10 border rounded-md">
-            No posts found for &quot;{query}&quot;.
+            {activeCategory
+              ? `No posts found in ${activeCategory}.`
+              : `No posts found for "${query}".`}
           </div>
         )}
       </div>
