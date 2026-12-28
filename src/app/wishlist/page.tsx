@@ -203,11 +203,15 @@ export default function WishlistPage() {
   return (
     <div className="container mx-auto py-10 px-4">
       <h1 className="text-3xl font-bold mb-8">My Wishlist</h1>
-      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
         {wishlistItems.map((item) => (
-          <Card key={item._id} className="overflow-hidden">
-            <Link href={`/shop/${item.productId}`}>
-              <div className="relative h-48 min-[400px]:h-64 mb-4 cursor-pointer">
+          <Card key={item._id} className="flex h-full min-w-0 flex-col overflow-hidden">
+            <Link
+              href={`/shop/${item.productId}`}
+              className="block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+              aria-label={`View ${item.productName} details`}
+            >
+              <div className="relative h-48 w-full cursor-pointer sm:h-56 lg:h-64">
                 <Image
                   src={item.productImage || "/placeholder.svg"}
                   alt={item.productName}
@@ -217,37 +221,37 @@ export default function WishlistPage() {
                 />
               </div>
             </Link>
-            <CardContent className="p-4">
-              <Link href={`/products/${item.productId}`}>
-                <h3 className="text-lg font-semibold mb-2 hover:text-red-600 transition-colors">
+            <CardContent className="flex flex-1 flex-col p-4">
+              <Link href={`/shop/${item.productId}`}>
+                <h3 className="mb-2 min-h-12 break-words text-base font-semibold leading-6 transition-colors hover:text-red-600 sm:text-lg">
                   {item.productName}
                 </h3>
               </Link>
-              <div className="flex flex-col min-[400px]:flex-row gap-2 mt-4">
+              <div className="mt-auto grid grid-cols-2 gap-2 pt-3">
                 <Button
-                  className="flex-1 bg-red-600 hover:bg-red-700"
+                  className="min-w-0 gap-1 bg-red-600 px-2 text-xs hover:bg-red-700 sm:text-sm"
                   onClick={() => addToCart(item.productId, item.productName)}
                   disabled={addingToCart[item.productId]}
                 >
                   {addingToCart[item.productId] ? (
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                   ) : (
-                    <ShoppingCart className="h-4 w-4 mr-2" />
+                    <ShoppingCart className="h-4 w-4 shrink-0" />
                   )}
-                  Add to Cart
+                  <span className="truncate">Add to Cart</span>
                 </Button>
                 <Button
                   variant="outline"
-                  className="flex-1"
+                  className="min-w-0 gap-1 px-2 text-xs sm:text-sm"
                   onClick={() => removeFromWishlist(item._id)}
                   disabled={removingItems[item._id]}
                 >
                   {removingItems[item._id] ? (
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                   ) : (
-                    <Trash2 className="h-4 w-4 mr-2" />
+                    <Trash2 className="h-4 w-4 shrink-0" />
                   )}
-                  Remove
+                  <span className="truncate">Remove</span>
                 </Button>
               </div>
             </CardContent>
