@@ -2,7 +2,7 @@
 
 ![Digital Electronics Hub Banner](https://i.ibb.co/V0BKvdDK/digital-electronics.png)
 
-**Digital Electronics Hub** is a modern full-stack e-commerce platform tailored for digital electronics enthusiasts. It enables users to explore a wide range of products, manage their shopping cart and wishlist, and securely purchase items. The platform also includes an admin panel for efficient inventory and order management.
+**Digital Electronics Hub** is a full-stack electronics storefront built with Next.js, MongoDB, and server-side route handlers. Shoppers can browse and search a product catalog, filter by price and brand, view product details, manage a cart and wishlist, and pay through Stripe Checkout. The site also includes blog pages and a catalog-aware AI shopping assistant. Users can register and sign in with email and password or configured OAuth providers. Administrators have a product management workflow and a dashboard containing additional management screens; several of those screens currently display sample data rather than live store records.
 
 ---
 
@@ -23,66 +23,52 @@
 
 ### 🛍️ Product Catalog
 
-* **Product Listings**: Display products with images, prices, descriptions, ratings, and reviews.
-* **Pagination & Infinite Scrolling**: Enhance user experience with seamless navigation through products.
-
-![Product Catalog](https://i.ibb.co/pBfVwGYv/products.png)
+* **Product Listings**: Browse product images, prices, descriptions, availability, and ratings.
+* **Pagination**: Move through catalog results page by page.
 
 ---
 
 ### 🔍 Search and Filter
 
-* **Search Functionality**: Search products by name, category, or brand.
-* **Advanced Filters**: Filter products based on price range, ratings, availability, and brand.
-
-![Search](https://i.ibb.co.com/7tjjNdTs/search.png)
-
-
-
-![Filter Options](https://i.ibb.co.com/twKPscsL/filter.png)
+* **Search Functionality**: Search catalog entries by product name, description, or category.
+* **Filters and Sorting**: Filter by price range and brand, and sort by newest, price, or rating.
 
 ---
-
 
 ### 🛒 Shopping Cart
 
 * **Add to Cart**: Add multiple items to the cart with quantity options.
 
-![Shopping Cart](https://i.ibb.co/tT06JYqP/cart.png)
-
 ---
 
 ### ❤️ Wishlist
 
-* **Wishlist Management**: Add or remove items to/from the wishlist with persistent storage.
-
-![Wishlist](https://i.ibb.co/B5jXvt9b/wishlist.png)
+* **Wishlist Management**: Add or remove products from a wishlist. Guest data is stored locally, and signed-in users can sync wishlist data through the API.
 
 ---
 
-### 🤖 AI Chatbot Support
+### 🔐 Accounts
 
-* **AI Product Assistant**: Users can ask questions about product features, specifications, and recommendations through a chatbot powered by **Gemini AI**.
+* **Registration and Sign-In**: Create an account with email and password, or sign in with Google when OAuth credentials are configured. Apple sign-in is configured on the server but is not exposed as a button in the current login and registration forms.
 
-![AI Chatbot](https://i.ibb.co/tTZB06KH/Screenshot-178.png)
+---
+
+### 🧰 Administration
+
+* **Product Management**: Administrators can add products and view, search, filter, and paginate the live catalog in the dashboard. Edit and delete controls are currently presentation-only.
+* **Other Dashboard Sections**: Order, user, review, analytics, and content screens are present, but currently show sample data or UI and are not connected to live records.
+
+---
+
+### 🤖 AI Shopping Assistant
+
+* **Catalog-Aware Assistant**: The storefront chat widget sends product questions to a configured model through **OpenRouter** and supplies matching catalog entries for recommendations. Configure `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` to enable it.
 
 ---
 
 ### 📱 Responsive Design
 
-* **Mobile-Friendly UI**: Fully responsive design compatible with desktop, tablet, and mobile devices.
-
-**💻 Desktop View**
-
-![Desktop View](https://i.ibb.co/5Xv80sRG/Screenshot-176.png)
-
-**📱 Tablet View**
-
-![Tablet View](https://i.ibb.co/LDF6w9HJ/tab-screen.png)
-
-**📱 Mobile View**
-
-![Mobile View](https://i.ibb.co/XfGqXhD3/phone-screen.png)
+* **Mobile-Friendly UI**: Storefront layouts adapt to desktop, tablet, and mobile screen sizes.
 
 ---
 
@@ -90,12 +76,12 @@
 
 | Category                | Technologies Used                                                             |
 | ----------------------- | ----------------------------------------------------------------------------- |
-| **Frontend**            | Next.js 15, React 18, Tailwind CSS, shadcn/ui, Radix UI, Swiper                |
+| **Frontend**            | Next.js 16, React 19, Tailwind CSS, shadcn/ui, Radix UI, Swiper                |
 | **Backend**             | Next.js App Router Route Handlers, Node.js                                    |
 | **Database**            | MongoDB, Mongoose                                                             |
 | **Authentication**      | NextAuth.js 4, JWT, OAuth 2.0                                                 |
 | **Payment Integration** | Stripe                                                                        |
-| **AI Integration**      | Gemini API                                                                    |
+| **AI Integration**      | OpenRouter API (model selected through configuration)                        |
 | **Hosting/Deployment**  | Vercel (Frontend & Backend), MongoDB Atlas                                    |
 
 ---
@@ -148,23 +134,22 @@ NEXTAUTH_SECRET=your_nextauth_secret
 GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
 
-# Apple OAuth
+# Apple OAuth (optional)
 APPLE_CLIENT_ID=your_apple_client_id
 APPLE_CLIENT_SECRET=your_apple_client_secret
 
-# Stripe
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_public_key
-STRIPE_SECRET_KEY=your_stripe_secret_key
+# Stripe Checkout
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
 
-# Gemini AI
-GEMINI_API_KEY=your_gemini_api_key
+# AI assistant (optional)
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENROUTER_MODEL=your_openrouter_model
 
 # ImgBB image uploads
 IMGBB_API_KEY=your_imgbb_api_key
 ```
 
-Keep `GEMINI_API_KEY` and `IMGBB_API_KEY` server-side; do not prefix them with
-`NEXT_PUBLIC_`. Rotate any previously exposed ImgBB key before deploying.
+Keep `STRIPE_SECRET_KEY`, `OPENROUTER_API_KEY`, and `IMGBB_API_KEY` server-side; do not prefix them with `NEXT_PUBLIC_`. `NEXTAUTH_URL` is used for checkout redirects in production. Image uploads through the admin product form require `IMGBB_API_KEY`.
 
 ---
 
@@ -172,37 +157,43 @@ Keep `GEMINI_API_KEY` and `IMGBB_API_KEY` server-side; do not prefix them with
 
 ### User Flow
 
-1. **Browse Products**: Users can explore the product catalog with search and filter options.
-2. **View Product Details**: Clicking on a product displays detailed information, including images, descriptions, and reviews.
-3. **Add to Cart/Wishlist**: Users can add products to their cart or wishlist.
-4. **Ask AI Chatbot**: Get assistance on product recommendations or inquiries through the chatbot.
-5. **Checkout**: Proceed to checkout by providing shipping details and selecting a payment method.
-6. **Order Confirmation**: Upon successful payment, users receive an order confirmation.
+1. **Browse Products**: Search and paginate through the catalog, filter by price or brand, and sort results.
+2. **View Product Details**: Open a product page for images, description, specifications, availability, and rating.
+3. **Use the Cart and Wishlist**: Save products and adjust cart quantities; guest cart and wishlist data are kept locally, with API-backed sync available for signed-in users.
+4. **Ask the Assistant**: Get catalog-based product recommendations from the storefront chat widget when OpenRouter is configured.
+5. **Pay with Stripe**: Start a hosted Stripe Checkout session from the cart.
+6. **Return to the Store**: Stripe redirects to the checkout success route after payment or back to the cart when checkout is canceled. The success route is a return screen; the app does not currently create or persist an order record from the Stripe session.
 
 ---
 
 ## 🔐 Authentication<a id="authentication"></a>
 
-Digital Electronics Hub utilizes **NextAuth.js** for secure authentication. Users can register and log in using:
-
-* **Email & Password**
-* **Google OAuth**
+Digital Electronics Hub uses **NextAuth.js** with email/password credentials and Google OAuth. Registration, credential login, and Google sign-in are available when the required environment variables are set. Apple is configured on the server but is not exposed in the current sign-in UI. Password reset pages are present as UI flows, but they do not currently send or apply reset links.
 
 ---
 
 ## 📌 Routes<a id="routes"></a>
 
-| Route              | Description                                 |
-| ------------------ | ------------------------------------------- |
-| `/`                | Home page with product listings             |
-| `/shop/[id]`       | Dynamic route to view product details       |
-| `/cart`            | Shopping cart page                          |
-| `/wishlist`        | Wishlist page                               |
-| `/checkout`        | Checkout form for placing orders            |
-| `/login`           | User login page                             |
-| `/register`        | User registration page                      |
-| `/dashboard/admin` | Admin dashboard for managing the platform   |
-| `/chat`            | Product assistant chatbot powered by Gemini |
+| Route                  | Description                                                     |
+| ---------------------- | --------------------------------------------------------------- |
+| `/`                    | Store homepage                                                  |
+| `/shop`                | Searchable, filterable, paginated product catalog               |
+| `/shop/[id]`           | Product detail page                                             |
+| `/feature`             | Featured and highly rated catalog products                      |
+| `/cart`                | Cart and Stripe Checkout entry point                            |
+| `/wishlist`            | Saved products                                                  |
+| `/checkout/success`    | Return screen after successful Stripe Checkout                  |
+| `/checkout/cancel`     | Separate cancel page; the current Stripe flow returns to `/cart` instead |
+| `/blog`                | Blog listing                                                    |
+| `/blog/[id]`           | Blog post                                                       |
+| `/login`, `/register`  | Sign in and account registration                                |
+| `/forgot-password`, `/reset-password` | Password reset UI, not wired to a reset service |
+| `/profile`             | Profile form UI; currently not connected to profile persistence |
+| `/track-order`         | Order tracking demo using local sample orders                   |
+| `/about`, `/services`, `/contact`, `/policy` | Store information and contact pages          |
+| `/dashboard/admin`     | Admin dashboard; product listing and add-product flows use live APIs, other sections use sample data |
+| `/api/checkout`        | Creates a Stripe Checkout session                               |
+| `/api/assistant`       | Catalog-aware assistant endpoint                                |
 
 ---
 
