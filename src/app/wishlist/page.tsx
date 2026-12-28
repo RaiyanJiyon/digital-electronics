@@ -203,17 +203,17 @@ export default function WishlistPage() {
   return (
     <div className="container mx-auto py-10 px-4">
       <h1 className="text-3xl font-bold mb-8">My Wishlist</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         {wishlistItems.map((item) => (
           <Card key={item._id} className="overflow-hidden">
             <Link href={`/shop/${item.productId}`}>
-              <div className="relative h-64 mb-4 cursor-pointer">
+              <div className="relative h-48 min-[400px]:h-64 mb-4 cursor-pointer">
                 <Image
                   src={item.productImage || "/placeholder.svg"}
                   alt={item.productName}
                   fill
                   className="object-contain"
-                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 25vw"
+                  sizes="(max-width: 359px) 100vw, (max-width: 1023px) 50vw, 25vw"
                 />
               </div>
             </Link>
@@ -223,7 +223,7 @@ export default function WishlistPage() {
                   {item.productName}
                 </h3>
               </Link>
-              <div className="flex gap-2 mt-4">
+              <div className="flex flex-col min-[400px]:flex-row gap-2 mt-4">
                 <Button
                   className="flex-1 bg-red-600 hover:bg-red-700"
                   onClick={() => addToCart(item.productId, item.productName)}

@@ -119,7 +119,7 @@ const ProductDetailsPage = ({ product }: { product: Product }) => {
       {/* Related Products Section */}
       <div className="container mx-auto px-4 py-12 border-t border-gray-200">
         <h2 className="mb-6 text-xl font-semibold">Related Products</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
           {relatedProducts.map((product) => (
             <ProductCard key={product._id} product={product} />
           ))}

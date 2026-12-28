@@ -283,11 +283,11 @@ export default function TrendingProducts() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border border-gray-200">
+    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3 gap-0 border border-gray-200">
       {products.map((product) => (
         <div
           key={product._id}
-          className="p-4 flex flex-col items-center border border-gray-200 relative"
+          className="min-w-0 p-2 min-[400px]:p-4 flex flex-col items-center border border-gray-200 relative"
         >
           <div className="w-full h-48 flex items-center justify-center mb-4">
             <Link href={`/shop/${product._id}`}>
@@ -296,21 +296,21 @@ export default function TrendingProducts() {
                 alt={product.productName}
                 width={150}
                 height={150}
-                className="max-h-full object-contain"
+                className="max-h-full max-w-full object-contain"
               />
             </Link>
           </div>
-          <h3 className="text-lg font-medium text-gray-800 mb-2 text-center">
+          <h3 className="text-sm min-[400px]:text-base font-medium text-gray-800 mb-2 text-center line-clamp-2">
             {product.productName}
           </h3>
-          <p className="text-xl font-bold text-red-500 mb-2">
+          <p className="text-lg min-[400px]:text-xl font-bold text-red-500 mb-2">
             ${product.price.toFixed(2)}
           </p>
           <div className="flex mb-4">{renderStarRating(product.rating)}</div>
           <div className="flex gap-2 w-full">
             <Button
               variant="outline"
-              className="flex-1 flex items-center justify-center gap-2 h-10"
+              className="min-w-0 flex-1 flex items-center justify-center gap-1 px-1 text-xs min-[400px]:text-sm h-10"
               onClick={() =>
                 handleAddToCart(
                   product._id,

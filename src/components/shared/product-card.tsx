@@ -14,7 +14,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
     return Array(5).fill(0).map((_, i) => (
       <span
         key={i}
-        className={`text-xl ${i < rating ? "text-yellow-400" : "text-gray-300"}`}
+        className={`text-sm min-[400px]:text-xl ${i < rating ? "text-yellow-400" : "text-gray-300"}`}
       >
         ★
       </span>
@@ -22,27 +22,27 @@ const ProductCard = ({ product }: ProductCardProps) => {
   };
 
   return (
-    <div className="border border-gray-200 rounded-md p-4 transition-all duration-300 hover:shadow-md">
+    <div className="min-w-0 border border-gray-200 rounded-md p-2 min-[400px]:p-4 transition-all duration-300 hover:shadow-md">
       {/* Product Image */}
       <Link href={`/shop/${product._id}`}>
-        <div className="relative h-64 mb-4 cursor-pointer">
+        <div className="relative h-48 min-[400px]:h-64 mb-3 min-[400px]:mb-4 cursor-pointer">
           <Image
             src={product.images[0] || "/placeholder.svg"}
             alt={product.productName}
             fill
             className="object-contain"
-            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+            sizes="(max-width: 359px) 100vw, (max-width: 767px) 50vw, 33vw"
           />
         </div>
       </Link>
 
       {/* Product Information */}
       <div>
-        <h3 className="text-gray-800 font-medium mb-4 truncate">
+        <h3 className="text-sm min-[400px]:text-base text-gray-800 font-medium mb-3 min-[400px]:mb-4 truncate">
           {product.productName}
         </h3>
         <div className="border-t border-gray-300 pt-2 mt-2"></div>
-        <div className="flex justify-between items-center">
+        <div className="flex flex-wrap justify-between items-center gap-x-1">
           <span className="text-red-500 font-semibold">
             ${product.price.toFixed(2)}
           </span>
