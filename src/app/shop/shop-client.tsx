@@ -174,7 +174,7 @@ const ShopPage = ({ initialProducts, initialTotal, availableBrands }: ShopClient
 
     // Calculate range of pages to show
     const startPage = Math.max(2, page - Math.floor(maxVisiblePages / 2))
-    const endPage = Math.min(totalPages - 1, startPage + maxVisiblePages - 3)
+    const endPage = Math.min(totalPages - 1, startPage + maxVisiblePages - 1)
 
     // Adjust if we're near the start
     if (startPage > 2) {
