@@ -117,7 +117,7 @@ export default function LoginForm() {
         <Button
           variant="outline"
           onClick={() => signIn("google", { callbackUrl: redirectPath })}
-          className="w-full"
+          className="h-11 w-full"
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path
@@ -149,7 +149,7 @@ export default function LoginForm() {
               <FormItem>
                 <FormLabel>Email</FormLabel>
                 <FormControl>
-                  <Input type="email" {...field} />
+                  <Input type="email" className="h-11" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -167,12 +167,14 @@ export default function LoginForm() {
                   <div className="relative">
                     <Input
                       type={showPassword ? "text" : "password"}
+                      className="h-11 pr-12"
                       {...field}
                     />
                     <button
                       type="button"
-                      className="absolute right-2 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-primary"
+                      className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center text-muted-foreground hover:text-primary"
                       onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -187,7 +189,7 @@ export default function LoginForm() {
             )}
           />
 
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <FormField
               control={form.control}
               name="rememberMe"
@@ -215,7 +217,7 @@ export default function LoginForm() {
 
           <Button
             type="submit"
-            className="w-full bg-red-600 hover:bg-red-700"
+            className="h-11 w-full bg-red-600 hover:bg-red-700"
             disabled={isLoading}
           >
             {isLoading ? "Signing In..." : "Sign In"}

@@ -23,6 +23,7 @@ const MobileNavTabs: React.FC<MobileNavTabsProps> = ({ onClose }) => {
   };
 
   const menuItems = [
+    { name: "Home", href: "/" },
     { name: "Shop", href: "/shop" },
     { name: "Blog", href: "/blog" },
     { name: "About Us", href: "/about" },

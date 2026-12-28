@@ -122,7 +122,7 @@ export default function RegisterForm() {
         <Button
           variant="outline"
           onClick={() => signIn("google", { callbackUrl: redirectPath })}
-          className="w-full"
+          className="h-11 w-full"
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path
@@ -147,7 +147,7 @@ export default function RegisterForm() {
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <FormField
               control={form.control}
               name="firstName"
@@ -155,7 +155,7 @@ export default function RegisterForm() {
                 <FormItem>
                   <FormLabel>First Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="John" {...field} />
+                  <Input className="h-11" placeholder="John" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -168,7 +168,7 @@ export default function RegisterForm() {
                 <FormItem>
                   <FormLabel>Last Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Doe" {...field} />
+                  <Input className="h-11" placeholder="Doe" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -185,6 +185,7 @@ export default function RegisterForm() {
                 <FormControl>
                   <Input
                     type="email"
+                    className="h-11"
                     placeholder="john.doe@example.com"
                     {...field}
                   />
@@ -205,12 +206,14 @@ export default function RegisterForm() {
                   <div className="relative">
                     <Input
                       type={showPassword ? "text" : "password"}
+                      className="h-11 pr-12"
                       {...field}
                     />
                     <button
                       type="button"
-                      className="absolute right-2 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-primary"
+                      className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center text-muted-foreground hover:text-primary"
                       onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -236,14 +239,16 @@ export default function RegisterForm() {
                   <div className="relative">
                     <Input
                       type={showConfirmPassword ? "text" : "password"}
+                      className="h-11 pr-12"
                       {...field}
                     />
                     <button
                       type="button"
-                      className="absolute right-2 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-primary"
+                      className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center text-muted-foreground hover:text-primary"
                       onClick={() =>
                         setShowConfirmPassword(!showConfirmPassword)
                       }
+                      aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
                     >
                       {showConfirmPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -260,7 +265,7 @@ export default function RegisterForm() {
 
           <Button
             type="submit"
-            className="w-full bg-red-600 hover:bg-red-700"
+            className="h-11 w-full bg-red-600 hover:bg-red-700"
             disabled={isLoading}
           >
             {isLoading ? "Creating Account..." : "Create Account"}
