@@ -25,6 +25,7 @@ interface ImageSliderProps {
 const ImageSlider = ({ product }: ImageSliderProps) => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [isWishlisted, setIsWishlisted] = useState(false);
   const { data: session } = useSession();
 
   const handleThumbnailClick = (index: number) => setActiveImageIndex(index);
@@ -93,6 +94,7 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
       });
       
       if (success) {
+        setIsWishlisted(true);
         toast.success("Product added to wishlist");
         // Notify listeners that wishlist has changed
         if (typeof window !== "undefined") {
@@ -117,6 +119,7 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
         throw new Error("Failed to add to wishlist");
       }
 
+      setIsWishlisted(true);
       // Show success message
       toast.success("Product added to wishlist");
 
@@ -272,38 +275,39 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
             Add to Cart
           </button>
 
-          {/* Quantity selector */}
-          <div className="order-2 sm:order-1 flex items-center gap-2">
-            <span className="font-medium">Qty</span>
-            <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden">
-              <button
-                onClick={decrementQuantity}
-                className="grid place-items-center h-11 w-11 border-r border-gray-300 hover:bg-gray-100 active:bg-gray-200"
-                aria-label="Decrease quantity"
-              >
-                <Minus className="w-4 h-4" />
-              </button>
-              <input
-                type="number"
-                value={quantity}
-                onChange={handleQuantityChange}
-                className="w-14 h-11 text-center focus:outline-none"
-                min="1"
-                aria-label="Quantity"
-              />
-              <button
-                onClick={incrementQuantity}
-                className="grid place-items-center h-11 w-11 border-l border-gray-300 hover:bg-gray-100 active:bg-gray-200"
-                aria-label="Increase quantity"
-              >
-                <Plus className="w-4 h-4" />
-              </button>
+          <div className="order-2 flex items-center justify-between gap-3 sm:contents">
+            {/* Quantity selector */}
+            <div className="order-1 flex items-center gap-2">
+              <span className="font-medium">Qty</span>
+              <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden">
+                <button
+                  onClick={decrementQuantity}
+                  className="grid place-items-center h-11 w-11 border-r border-gray-300 hover:bg-gray-100 active:bg-gray-200"
+                  aria-label="Decrease quantity"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
+                <input
+                  type="number"
+                  value={quantity}
+                  onChange={handleQuantityChange}
+                  className="w-14 h-11 text-center focus:outline-none"
+                  min="1"
+                  aria-label="Quantity"
+                />
+                <button
+                  onClick={incrementQuantity}
+                  className="grid place-items-center h-11 w-11 border-l border-gray-300 hover:bg-gray-100 active:bg-gray-200"
+                  aria-label="Increase quantity"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              </div>
             </div>
-          </div>
 
-          {/* Wishlist */}
-          <TooltipProvider>
-            <div className="order-3 flex items-center gap-2 sm:ml-1">
+            {/* Wishlist */}
+            <TooltipProvider>
+              <div className="order-2 flex items-center sm:order-3 sm:ml-1">
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button
@@ -314,18 +318,23 @@ const ImageSlider = ({ product }: ImageSliderProps) => {
                         product.images[0]
                       )
                     }
-                    className="h-11 w-11 grid place-items-center rounded-lg border border-gray-300 hover:bg-red-500 hover:text-white transition"
-                    aria-label="Add to wishlist"
+                    className="grid h-12 w-12 place-items-center rounded-xl border border-gray-300 bg-white text-gray-800 transition hover:bg-gray-50 active:scale-95"
+                    aria-label={isWishlisted ? "Added to wishlist" : "Add to wishlist"}
                   >
-                    <Heart className="w-5 h-5" />
+                    <Heart
+                      className={`h-6 w-6 transition-colors ${
+                        isWishlisted ? "fill-red-500 text-red-500" : "text-gray-800"
+                      }`}
+                    />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>Add to wishlist</p>
+                  <p>{isWishlisted ? "Added to wishlist" : "Add to wishlist"}</p>
                 </TooltipContent>
               </Tooltip>
-            </div>
-          </TooltipProvider>
+              </div>
+            </TooltipProvider>
+          </div>
         </div>
       </div>
     </div>
