@@ -20,7 +20,7 @@ const blogPosts: Blog[] = [
     tags: ["laptops", "buying guide", "technology"],
     coverImage: "https://i.ibb.co.com/FLNSDQmk/Laptop.jpg ",
     content:
-      "When choosing a laptop in 2025, it's important to consider... [Full article content here]",
+      "When choosing a laptop, start with how you plan to use it. Students and everyday users can prioritize battery life, a comfortable keyboard, and portability, while gamers and creators should look closely at processor and graphics performance, memory, cooling, and display quality. Set a realistic budget, compare independent reviews, and check upgrade options and warranty coverage before buying.",
     readTime: "6 min read",
     status: "published",
   },
@@ -35,7 +35,7 @@ const blogPosts: Blog[] = [
     tags: ["foldable phones", "mobile tech", "innovation"],
     coverImage: "https://i.ibb.co.com/zTYwTfkd/Foldable-Phones.jpg ",
     content:
-      "Foldable smartphones have taken a giant leap forward in design and durability... [Full article content here]",
+      "Foldable phones now offer larger, more useful screens in a pocketable design. Their main advantages are multitasking and the ability to use a tablet-sized display on the go; tradeoffs can include a higher price, added thickness, and more delicate moving parts. Before buying, compare hinge durability, software support, battery life, camera quality, and the repair warranty.",
     readTime: "7 min read",
     status: "published",
   },
@@ -50,7 +50,7 @@ const blogPosts: Blog[] = [
     tags: ["wireless earbuds", "audio tech", "gadgets"],
     coverImage: "https://i.ibb.co.com/8g9h3qRc/Wireless-Earbuds.jpg ",
     content:
-      "With new Bluetooth versions and active noise cancellation... [Full article content here]",
+      "Wireless earbuds are convenient for calls, commuting, exercise, and everyday listening. Newer Bluetooth features can improve connection stability and power efficiency, while active noise cancellation reduces steady background sounds such as fans and engine rumble. Compare fit, comfort, battery life, microphone quality, device compatibility, and controls. If you commute often, transparency mode can help you hear announcements and nearby traffic without removing your earbuds.",
     readTime: "4 min read",
     status: "published",
   },

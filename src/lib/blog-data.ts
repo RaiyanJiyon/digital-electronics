@@ -22,7 +22,9 @@ type BlogRecord = Pick<
 >;
 
 function toBlogView(record: BlogRecord): BlogView {
-  const excerpt = record.excerpt ?? record.description ?? "";
+  const cleanText = (value: string | undefined) =>
+    (value ?? "").replace(/\s*\[Full article content here\]/gi, "").trim();
+  const excerpt = cleanText(record.excerpt ?? record.description);
   return {
     _id: record._id.toString(),
     title: record.title,
@@ -32,7 +34,7 @@ function toBlogView(record: BlogRecord): BlogView {
     category: record.category ?? "Technology",
     tags: record.tags ?? [],
     coverImage: record.coverImage ?? record.image ?? "/assets/images/cover.jpg",
-    content: record.content ?? excerpt,
+    content: cleanText(record.content) || excerpt,
     readTime: record.readTime ?? "",
     status: record.status ?? "published",
   };
