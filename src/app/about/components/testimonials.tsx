@@ -14,36 +14,27 @@ const testimonials = [
   {
     image: "/assets/images/user-1.jpg",
     name: "Jane Doe",
-    role: "Software Engineer",
-    quote:
-      "I had a fantastic experience shopping at Tech Haven. The range of gadgets is impressive and the prices are unbeatable.",
+    quote: "I enjoyed browsing the range of phones, computers, and home electronics to find what I needed.",
   },
   {
     image: "/assets/images/user-3.jpg",
     name: "John Smith",
-    role: "Product Manager",
-    quote:
-      "The customer service at Tech Haven is top-notch. They helped me find the perfect device and even provided great after-sales support.",
+    quote: "The product information helped me check important features and availability before making a choice.",
   },
   {
     image: "/assets/images/user-2.jpg",
     name: "Emily Johnson",
-    role: "UX Designer",
-    quote:
-      "Tech Haven offers a seamless shopping experience with their user-friendly platform. Highly recommended for all tech enthusiasts.",
+    quote: "The wishlist is useful for keeping track of the electronics I want to come back to later.",
   },
   {
     image: "/assets/images/user-1.jpg",
     name: "Michael Brown",
-    role: "IT Specialist",
-    quote:
-      "I was impressed with the quality and variety of products available at Tech Haven. Their secure payment options make shopping worry-free.",
+    quote: "I could browse different categories and keep the items I was considering together in my cart.",
   },
 ];
 
 interface TestimonialCardProps {
   name: string;
-  role: string;
   quote: string;
   imageUrl: string;
   className?: string;
@@ -51,7 +42,6 @@ interface TestimonialCardProps {
 
 const TestimonialCard: React.FC<TestimonialCardProps> = ({
   name,
-  role,
   quote,
   imageUrl,
   className = "",
@@ -60,9 +50,6 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
     <div
       className={`relative max-w-2xl mx-auto bg-red-500 rounded-bl-4xl ${className}`}
     >
-      {/* Red curved accent */}
-      {/* <div className="absolute top-0 left-0 right-0 h-16 " /> */}
-
       {/* Main card */}
       <div className="relative bg-gray-50 rounded-3xl pt-16 pb-20 px-8">
         {/* Quote mark */}
@@ -73,9 +60,6 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
         {/* Content */}
         <div className="text-center space-y-4 max-w-xl mx-auto">
           <h3 className="text-2xl font-semibold text-gray-900">{name}</h3>
-          <p className="text-gray-400 uppercase tracking-wider text-sm">
-            {role}
-          </p>
           <p className="text-gray-600 leading-relaxed">{quote}</p>
         </div>
 
@@ -83,7 +67,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
         <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2">
           <div className="h-24 w-24 rounded-full overflow-hidden border-4 border-white">
             <Image
-              src={imageUrl || "/placeholder.svg"}
+              src={imageUrl}
               alt={name}
               width={96}
               height={96}
@@ -99,6 +83,9 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
 const Testimonials: React.FC = () => {
   return (
     <div className="w-11/12 max-w-[1920px] mx-auto">
+      <h2 className="mb-8 text-center text-3xl font-bold text-gray-900">
+        Sample customer reviews
+      </h2>
       <Swiper
         className="mySwiper"
         breakpoints={{
@@ -116,7 +103,6 @@ const Testimonials: React.FC = () => {
           <SwiperSlide key={index}>
             <TestimonialCard
               name={testimonial.name}
-              role={testimonial.role}
               quote={testimonial.quote}
               imageUrl={testimonial.image}
               className="mb-8"
