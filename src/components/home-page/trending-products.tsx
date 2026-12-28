@@ -12,6 +12,7 @@ import {
   TooltipTrigger,
 } from "../ui/tooltip";
 import { useSession } from "next-auth/react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { addToLocalCart, addToLocalWishlist } from "@/lib/localStorage";
 import Link from "next/link";
@@ -154,6 +155,9 @@ const products: Product[] = [
 
 export default function TrendingProducts() {
   const { data: session } = useSession();
+  const [wishlistedProducts, setWishlistedProducts] = useState<Set<string>>(
+    () => new Set()
+  );
   const quantity = 1;
 
   const handleWishlist = async (
@@ -172,6 +176,7 @@ export default function TrendingProducts() {
       });
       
       if (success) {
+        setWishlistedProducts((current) => new Set(current).add(productId));
         toast.success("Product added to wishlist");
         // Notify listeners that wishlist has changed
         if (typeof window !== "undefined") {
@@ -196,6 +201,7 @@ export default function TrendingProducts() {
         throw new Error("Failed to add to wishlist");
       }
 
+      setWishlistedProducts((current) => new Set(current).add(productId));
       // Show success message
       toast.success("Product added to wishlist");
 
@@ -335,16 +341,28 @@ export default function TrendingProducts() {
                         product.images[0]
                       )
                     }
-                    className={
-                      "p-2 border rounded-md transition border-gray-300 hover:bg-red-500 hover:text-white"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-gray-300 bg-white transition hover:bg-gray-50"
+                    aria-label={
+                      wishlistedProducts.has(product._id)
+                        ? "Added to wishlist"
+                        : "Add to wishlist"
                     }
-                    aria-label="Add to wishlist"
                   >
-                    <Heart className="w-5 h-5" />
+                    <Heart
+                      className={`h-5 w-5 transition-colors ${
+                        wishlistedProducts.has(product._id)
+                          ? "fill-red-500 text-red-500"
+                          : "text-gray-800"
+                      }`}
+                    />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>Add to wishlist</p>
+                  <p>
+                    {wishlistedProducts.has(product._id)
+                      ? "Added to wishlist"
+                      : "Add to wishlist"}
+                  </p>
                 </TooltipContent>
               </Tooltip>
 
