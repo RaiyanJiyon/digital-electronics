@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Banner from "./banner";
 import BestSellersWidget from "../shared/products/best-sellers-widget";
@@ -10,9 +11,12 @@ import FeatureProducts from "./feature-products";
 import TrendingProducts from "./trending-products";
 import { getBlogList } from "@/lib/blog-data";
 
-export default async function HomePage() {
+async function LatestBlogsSection() {
     const blogs = (await getBlogList()).slice(0, 3);
+    return <LatestBlogs blogs={blogs} />;
+}
 
+export default function HomePage() {
     return (
         <div>
             {/* Main Banner */}
@@ -34,7 +38,9 @@ export default async function HomePage() {
                     </div>
 
                     {/* Best Sellers Widget */}
-                    <BestSellersWidget />
+                    <Suspense fallback={null}>
+                        <BestSellersWidget />
+                    </Suspense>
 
                     {/* Another Sidebar Image (Visible only on large screens) */}
                     <div className="hidden lg:flex w-full mt-6 mb-8">
@@ -57,7 +63,9 @@ export default async function HomePage() {
 
                     {/* Latest Blogs */}
                     <div className="mb-20">
-                        <LatestBlogs blogs={blogs} />
+                        <Suspense fallback={null}>
+                            <LatestBlogsSection />
+                        </Suspense>
                     </div>
                 </div>
 
