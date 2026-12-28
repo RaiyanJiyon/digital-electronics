@@ -183,13 +183,13 @@ export default function TrendingProducts() {
             className="flex w-full flex-col items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
             aria-label={`View ${product.productName} details`}
           >
-            <div className="w-full h-48 flex items-center justify-center mb-4">
+            <div className="relative w-full h-48 mb-4">
               <Image
                 src={product.images[0].trim() || "/placeholder.svg"}
                 alt={product.productName}
-                width={150}
-                height={150}
-                className="max-h-full max-w-full object-contain"
+                fill
+                className="object-contain"
+                sizes="(max-width: 359px) 100vw, (max-width: 767px) 50vw, 33vw"
               />
             </div>
             <h3 className="h-10 min-[400px]:h-12 w-full shrink-0 text-sm min-[400px]:text-base leading-5 min-[400px]:leading-6 font-medium text-gray-800 mb-2 text-center line-clamp-2 transition-colors hover:text-red-500">

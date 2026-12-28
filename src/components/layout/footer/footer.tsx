@@ -39,26 +39,30 @@ const Footer = () => {
             <Image
               src="/assets/images/footer-images/item-1.png"
               alt="BBB"
-              width={130}
-              height={50}
+              width={143}
+              height={55}
+              className="h-[50px] w-auto object-contain"
             />
             <Image
               src="/assets/images/footer-images/item-2.png"
               alt="TrustWave"
-              width={130}
-              height={50}
+              width={96}
+              height={54}
+              className="h-[50px] w-auto object-contain"
             />
             <Image
               src="/assets/images/footer-images/item-3.png"
               alt="Norton"
-              width={130}
-              height={50}
+              width={104}
+              height={55}
+              className="h-[50px] w-auto object-contain"
             />
             <Image
               src="/assets/images/footer-images/item-4.png"
               alt="TRUSTe"
-              width={130}
-              height={50}
+              width={146}
+              height={55}
+              className="h-[50px] w-auto object-contain"
             />
           </div>
         </div>
@@ -101,8 +105,9 @@ const Footer = () => {
             <Image
               src="/assets/images/footer-images/payment-footer.png"
               alt="payment footer"
-              width={400}
-              height={200}
+              width={398}
+              height={26}
+              className="h-auto w-full max-w-[398px]"
             />
           </div>
         </div>

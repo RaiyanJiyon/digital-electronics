@@ -41,7 +41,7 @@ const HeroSection = () => {
               alt="Smart home interface with IoT devices"
               width={480}
               height={310}
-              className="h-auto"
+              className="h-auto w-full"
               sizes="(max-width: 1023px) 100vw, 50vw"
             />
           </div>
