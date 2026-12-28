@@ -41,7 +41,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
         {/* Product Information */}
         <div>
-        <h3 className="text-sm min-[400px]:text-base text-gray-800 font-medium mb-3 min-[400px]:mb-4 truncate">
+        <h3 className="h-10 min-[400px]:h-12 text-sm min-[400px]:text-base leading-5 min-[400px]:leading-6 text-gray-800 font-medium mb-3 min-[400px]:mb-4 line-clamp-2">
           {product.productName}
         </h3>
         <div className="border-t border-gray-300 pt-2 mt-2"></div>

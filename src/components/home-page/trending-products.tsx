@@ -192,7 +192,7 @@ export default function TrendingProducts() {
                 className="max-h-full max-w-full object-contain"
               />
             </div>
-            <h3 className="text-sm min-[400px]:text-base font-medium text-gray-800 mb-2 text-center line-clamp-2 transition-colors hover:text-red-500">
+            <h3 className="h-10 min-[400px]:h-12 w-full shrink-0 text-sm min-[400px]:text-base leading-5 min-[400px]:leading-6 font-medium text-gray-800 mb-2 text-center line-clamp-2 transition-colors hover:text-red-500">
               {product.productName}
             </h3>
             <p className="text-lg min-[400px]:text-xl font-bold text-red-500 mb-2">
